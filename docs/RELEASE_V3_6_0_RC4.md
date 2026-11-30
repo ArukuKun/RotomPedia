@@ -77,3 +77,18 @@ Actions del tag valida de nuevo antes de publicar; APK y checksum adjuntos.
 Seguimiento acumulativo en informe técnico 002; el único Plan Maestro sigue
 siendo `docs/ROTOMPEDIA_PLAN_MAESTRO.md` (§5.13). **Tras entregar RC4 se espera
 tu revisión antes de implementar RC5.**
+
+### Cierre público — 30 nov 2026
+
+Pre-release publicada a las **22:47:16 UTC** mediante
+[recuperación verificada 46528326413](https://github.com/ArukuKun/RotomPedia/actions/runs/46528326413):
+verificación completa y publicación correctas, app/tools idénticos al tag.
+XML remotos descargados: **222 tests sin fallos/errores/omitidos**. Descarga
+pública sin autenticación, checksum y certificado revalidados.
+
+Los intentos anteriores con idling/HTTP429 **no se ocultan ni se presentan como
+verdes**. Se aisló cada clase de tests por JVM y se usó el endpoint oficial
+alternativo de Maven Central; no se quitó ninguna prueba ni se reemplazó la APK.
+
+[Informe técnico 002 — PDF](https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc4/RotomPedia_Informe_Tecnico_002.pdf),
+con evidencia acumulativa y capturas reales. El informe 001 sigue siendo histórico.

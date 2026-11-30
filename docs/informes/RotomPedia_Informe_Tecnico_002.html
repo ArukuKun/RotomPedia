@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<title>RotomPedia — Informe técnico 002 — RC4</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font: 10pt/1.32 "Segoe UI", sans-serif; color: #18333f; }
+h1 { color: #a9232b; font-size: 23pt; } h2 { color: #a9232b; font-size: 15pt; }
+h3 { font-size: 12pt; } small { color: #45616b; } code { font-size: 9pt; overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; } th, td { border: 1px solid #b8cbd1; padding: 6px; text-align: left; }
+th { background: #e7f3f6; } .page { break-before: page; } .notice { border-left: 4px solid #b42a32; padding: 10px; background: #f6f9fa; }
+.shots { display: flex; gap: 12px; align-items: flex-start; } figure { margin: 0; width: 48%; } img { max-width: 100%; max-height: 204mm; object-fit: contain; } figcaption { font-size: 9pt; }
+</style>
+<h1>RotomPedia<br>Informe técnico 002</h1>
+<p><strong>Seguimiento acumulativo RC4 · 28–30 de noviembre de 2026</strong><br>
+Rama: <code>feature/v3.6-regional-atlas-ui</code> · Pre-release <code>3.6.0-rc4 / 30604</code></p>
+<div class="notice">Este informe es evidencia de seguimiento, <strong>no otro Plan Maestro</strong>.
+El único plan es <code>docs/ROTOMPEDIA_PLAN_MAESTRO.md</code>, especialmente §5.13.
+El informe 001 y la especificación visual RC4/RC5 siguen siendo las fuentes históricas aportadas por el usuario;
+no se sustituyen ni se atribuyen hashes a sus PDF originales, ausentes del workspace al iniciar.</div>
+<h2>1. Continuidad y decisiones</h2>
+<p>Base: RC3 pública, <code>30603</code>, tag <code>bb71fc3</code>. Se conservan sus releases, firma y assets.
+Su registro de 216 Kotlin/44 Python y recuperación de CI sigue en §5.12; este informe no convierte fallos históricos en éxitos.</p>
+<ul>
+<li>RC4 aborda navegación, filtros, equipos y validación. Room, migraciones, datos de mapas y herramientas existentes se preservan.</li>
+<li>El usuario precisó que borrar el seleccionado debe volver al selector dentro de Equipos, nunca Home ni otro equipo automático.</li>
+<li>El usuario aprobó para Equipos la captura de la pantalla existente de Movimientos: edición y cuatro pestañas Nivel/Huevo/MT-MO/Tutor. Se reutiliza, no se rediseña P3 ni se crea otro catálogo.</li>
+<li>RC5 queda detenida hasta revisar RC4. La captura de Home oscuro con tarjetas/navbar blancas registra una incoherencia real pendiente; no se presenta como tema oscuro terminado.</li>
+</ul>
+<h2>2. Implementación RC4</h2>
+<table><tr><th>Área</th><th>Cambio y límite</th></tr>
+<tr><td>Navegación</td><td>N-01 reproducido en rojo antes de producción. Home no restaura el stack de Pokédex; tarjetas y navbar comparten navegación. Pertenencia al módulo guardada por entrada; sesión espera al grafo y respeta pantalla restaurada.</td></tr>
+<tr><td>Filtros</td><td>Resumen/segundo nivel, borrador separado, Aplicar una vez, Restablecer local, Cancelar/Atrás descartan. Tipo sigue único. Se evita el sheet oculto pero montado al pulsar Atrás.</td></tr>
+<tr><td>Gen8 + Galar</td><td>Asset: 20 formas de Galar; especies Gen1=11, Gen2=2, Gen3=2, Gen5=5. Intersección Gen8 vacía por semántica de especie, no datos inventados para forzar coincidencias.</td></tr>
+<tr><td>Equipos</td><td>Desplegable propio, renombrado no vacío, papelera 48dp de alto contraste junto a Exportar, confirmación por nombre y borrado por ID/propietario. Vuelta al selector; seis slots/editor/exportación preservados.</td></tr>
+<tr><td>Movimientos</td><td>Selector modal del miembro reutiliza pantalla/VM/repositorio existentes. Asigna al slot correcto o deja vacío, conserva variedad/edición/métodos adicionales. Al cerrar se cancela su VM; cuatro textos guardados no se reescriben.</td></tr></table>
+<h2 class="page">3. Verificación y evidencia</h2>
+<p><strong>222 pruebas Kotlin</strong>, cero fallos/errores/omitidas; <strong>44 Python y cuatro índices correctos</strong>.
+Comando completo <code>testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest assembleRelease</code> correcto en 3m36s, JDK21 real.
+Verify de rama <code>46102307509</code> correcto también en JDK17. No se cambian schemas/assets.</p>
+<p><strong>7 instrumentadas correctas en API37</strong>, repetidas tras añadir renombrado, validación de vacío y recreación (71,65s).
+Incluyen MainActivity/NavHost real, estado de Pokédex/scroll, Hoenn/Ralts, borrado al selector y elección/persistencia de Placaje en un equipo exclusivo de prueba.
+Otras <strong>2 pruebas</strong> correctas en oscuro/fuente 150%. La primera solicitud de rotación no cambió la orientación real: esas capturas se identifican como verticales.
+Horizontal real verificado después con WM, 2400×1080, y teclado real verificado en la APK release. Ajustes del emulador restaurados.</p>
+<h3>Fallos encontrados, no ocultados</h3>
+<ul><li>Primer enfoque de navegación con API restringida rechazado por lint; sustituido por API pública, sin suprimir el control.</li>
+<li>Espresso 3.6.1 falló en API37 por <code>InputManager.getInstance</code>. Dependencias solo de instrumentación actualizadas a Espresso 3.7.0 / AndroidX Test 1.7.0.</li>
+<li>Prueba de NavHost real encontró navegación prematura con sesión recordada. Se corrigió la espera al grafo y el retorno tras recreación.</li>
+<li>Se corrigieron ambigüedades de selectores de prueba y esperas a resultados asíncronos; no se quitaron aserciones ni se declaró verde una ejecución parcial.</li></ul>
+<p><strong>CI de RC4:</strong> Release del tag <code>46104163372</code> falló dos veces por idling en ItemPockets/ItemUi;
+Verify <code>46104158401</code> también falló dos veces por idling. No se consideran verdes ni se afirma haber resuelto toda la flakiness histórica.
+La recuperación prevista <code>46105186643</code> falló inicialmente antes de las pruebas de UI por HTTP 429 de Maven al descargar el runtime Robolectric;
+se reintentó de forma acotada sin quitar controles ni cambiar el APK, pero volvió a fallar por idling.</p>
+<p>Se añadió aislamiento por clase/JVM en CI, sin exclusiones ni cambios de timeout. Verify por push <code>46134685457</code>
+<strong>success</strong> sobre <code>44ad3a1</code>, conservando el árbol de app/tools del tag. La recuperación <code>46134687149</code>
+falló por HTTP429 al descargar el runtime de Robolectric, antes de UI. Localmente, una pasada aislada forzada también falló esperando el efecto de Baya Acardo;
+no se afirma haber eliminado toda la flakiness. El 30 nov se cambió únicamente la URL de descarga al endpoint oficial
+<code>repo.maven.apache.org/maven2</code>, mismas coordenadas y checksums. La APK y el tag siguen intactos.</p>
+<h3>Preservación de datos</h3>
+<p>Emulador existente API37, sin wipe ni desinstalar. Cuenta QA independiente. Equipo <code>RC3_Preservar</code>, Bulbasaur,
+nivel 50, 508 EV y Solar Beam registrados en RC3 antes de la actualización final. <strong>Actualización release 30603 → release 30604 ejecutada con adb install -r:</strong>
+cuenta, equipo, miembro, EV, movimiento y favorito conservados tras reinicio. Inodos CE/DE y primera instalación iguales antes/después.
+Los tests destructivos crean equipos propios con nombres únicos y no borran el equipo de preservación. Se deja instalada la APK release.</p>
+<p>Las pruebas de UI aisladas usan Home/shell y un destino ligero; las pruebas <code>Rc4AppAcceptanceTest</code> usan el NavHost y módulos de producción.
+Ninguna de las dos equivale a aceptación del usuario en su teléfono personal.</p>
+<h2>4. Entrega y pendientes</h2>
+<p>APK release no debuggable: <strong>16.778.887 bytes</strong>. Firma original existente, alineación y paquete/versión comprobados.
+SHA-256 APK: <code>78be60f95484ec4eb20e0300273acf80c7ce2137c1942bd5cd80f65e8a4b144c</code>.<br>
+Certificado SHA-256: <code>5831c434c9ab62110644c025634679dba6101a99621eac2906f1bbcba1a3f1aa</code>.
+No se genera otra clave ni se reemplazan assets de RC3.</p>
+<p id="delivery"><strong>Pre-release pública desde el 30 nov 2026, 22:47:16 UTC:</strong>
+<a href="https://github.com/ArukuKun/RotomPedia/releases/tag/v3.6.0-rc4">v3.6.0-rc4</a>, no draft, no estable; tag en <code>2a376e1</code> intacto.
+Recuperación <a href="https://github.com/ArukuKun/RotomPedia/actions/runs/46528326413">46528326413</a> <strong>success</strong>:
+verificación completa en JDK17 y publicación, con árbol de app/tools idéntico al tag desde <code>3602897</code>.
+XML de Actions descargados: <strong>222 tests, cero fallos/errores/omitidos</strong>; Python/índices/lint/build correctos.
+Descarga pública sin autenticación de APK y checksum comprobada: hash y certificado originales coinciden con el archivo local.
+No se movieron tags ni reemplazaron assets anteriores. Instalar encima de RC3 sin desinstalar ni borrar datos.</p>
+<p>Persisten límites históricos: cartografía Hoenn provisional, otras regiones/ediciones incompletas, offline completo diferido.
+No hay certificación exhaustiva de todos los dispositivos, tamaños de fuente ni precisión cartográfica final.
+RC5 y su tema oscuro propio quedan pendientes de aprobar RC4.</p>
+<h2 class="page">5. Capturas ejecutadas</h2>
+<p>Capturas del emulador, no maquetas. Se distinguen las fases de desarrollo en los nombres y en el Plan.</p>
+<div class="shots">
+<figure><img src="../evidence/rc4/rc3-solar-beam-before-upgrade.png"><figcaption>RC3 original: miembro y movimiento antes de la actualización final.</figcaption></figure>
+<figure><img src="../evidence/rc4/release-solar-beam-preserved.png"><figcaption>RC4 release: Rayo Solar y el miembro conservados después de actualizar sin desinstalar.</figcaption></figure>
+</div>
+<h2 class="page">6. Equipos y selector aprobado</h2>
+<div class="shots">
+<figure><img src="../evidence/rc4/final-device/app-team-move-selector.png"><figcaption>Selector de Equipos: misma pantalla de aprendizaje aprobada por el usuario, con edición y cuatro pestañas. Captura instrumentada antes de asignar Placaje a un equipo de prueba.</figcaption></figure>
+<figure><img src="../evidence/rc4/final-device/app-selector-after-delete.png"><figcaption>Después de eliminar un equipo de prueba: selector dentro de Equipos y equipo anterior intacto, no Home.</figcaption></figure>
+</div>
+<h2 class="page">7. Insets: recorrido real acotado</h2>
+<img src="../evidence/rc4/release-landscape-filters.png" style="max-height: 75mm"><p>Filtros en horizontal real, APK release; Aplicar/Cancelar sobre la navegación del sistema.</p>
+<img src="../evidence/rc4/release-keyboard.png" style="max-height: 125mm"><p>Pokédex con teclado real; el contenido visible no queda debajo del IME en este recorrido.</p>
+</html>
