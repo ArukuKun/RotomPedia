@@ -5,5 +5,7 @@ allprojects {
     tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
         forkEvery = 1
         maxParallelForks = 1
+        // Same official Maven Central artifacts; repo1 returned HTTP 429 on fresh runners.
+        systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
     }
 }
