@@ -42,5 +42,12 @@ SHA-256: `3ed2445089b9943393b945c22f47c9b651171f51062aed1309672743dd181ef5`
 Certificado SHA-256 original:
 `5831c434c9ab62110644c025634679dba6101a99621eac2906f1bbcba1a3f1aa`
 
-La publicación permanece condicionada al flujo CI y a verificar la descarga pública.
+## Entrega verificada · 1 dic 2026
+
+[Pre-release pública](https://github.com/ArukuKun/RotomPedia/releases/tag/v3.6.0-rc5),
+publicada a las 22:06:36 UTC tras CI de rama y tag correctos. Descargas públicas de
+APK/PDF y sus checksums verificadas; firma original y metadatos de la APK confirmados.
+RC4 permanece intacta. El PDF 003 conserva su corte previo a publicación; su cierre
+de entrega posterior consta en `docs/informes/RotomPedia_Informe_Tecnico_003_Entrega.md`.
+
 No instalar el APK efímero de CI como actualización de la app.

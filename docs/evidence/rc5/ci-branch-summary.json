@@ -1,0 +1,11 @@
+{
+    "runId":  46751977144,
+    "url":  "https://github.com/ArukuKun/RotomPedia/actions/runs/46751977144",
+    "commit":  "a66458a46c87ec9335ef86cec58a951ad5090392",
+    "conclusion":  "success",
+    "classes":  48,
+    "tests":  240,
+    "failures":  0,
+    "errors":  0,
+    "skipped":  0
+}

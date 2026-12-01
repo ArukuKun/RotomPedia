@@ -51,3 +51,22 @@ actualización y entrega se consignan en el Informe 003 y en el Plan Maestro.
   sin exportar contenido de cuentas, equipos o preferencias.
 - Informe 003 HTML/PDF: cierre técnico local; publicación pendiente hasta superar CI
   y comprobar los assets descargados de la nueva pre-release.
+
+## Verificación remota
+
+- `ci-branch-summary.json`: resultados descargados del artefacto de GitHub Actions
+  para `a66458a46c87ec9335ef86cec58a951ad5090392`, ejecución `46751977144`.
+  Las 240 pruebas Kotlin en 48 clases también pasan en CI con JDK 17, sin fallos,
+  errores ni omitidas. El job completo tarda 12m26s e incluye Python, índices,
+  migraciones SQLite, lint y compilaciones.
+- Actions advierte sobre Node 20 y `setup-java@v4` deprecados. No son errores de
+  compilación ni de pruebas. Su mantenimiento queda separado de la candidata
+  validada; no se cambia el flujo durante la publicación.
+- `public-delivery-verification.json`: publicación y descargas públicas comprobadas
+  sin autenticación tras el flujo de tag `46754380720` correcto (10m14s). APK y PDF
+  coinciden con sus checksums/locales; firma original, paquete/versión, no debuggable
+  y alineación verificados otra vez. RC4 permanece intacta.
+
+El PDF publicado conserva el cierre local previo a publicación. Su estado pendiente
+es histórico; el cierre posterior está en el Plan Maestro y en
+`docs/informes/RotomPedia_Informe_Tecnico_003_Entrega.md`. No se reemplaza el asset.

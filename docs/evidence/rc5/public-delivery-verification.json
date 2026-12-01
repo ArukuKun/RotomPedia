@@ -1,0 +1,28 @@
+{
+    "releaseUrl":  "https://github.com/ArukuKun/RotomPedia/releases/tag/v3.6.0-rc5",
+    "tag":  "v3.6.0-rc5",
+    "publishedAt":  "2026-12-01T22:06:36Z",
+    "draft":  false,
+    "prerelease":  true,
+    "verifiedAtUtc":  "2026-12-01T22:07:50.7705589Z",
+    "workflowRun":  46754380720,
+    "workflowConclusion":  "success",
+    "originalSignerVerified":  true,
+    "nonDebuggable":  true,
+    "aligned":  true,
+    "rc4Unchanged":  true,
+    "assets":  [
+                   {
+                       "name":  "RotomPedia-v3.6.0-rc5.apk",
+                       "bytes":  16828095,
+                       "sha256":  "3ed2445089b9943393b945c22f47c9b651171f51062aed1309672743dd181ef5",
+                       "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc5/RotomPedia-v3.6.0-rc5.apk"
+                   },
+                   {
+                       "name":  "RotomPedia_Informe_Tecnico_003.pdf",
+                       "bytes":  1009704,
+                       "sha256":  "e1222eeb8cb64012c0de2cdf705fa2ff73c7d748d2df0f98d1455af77f0dfc7c",
+                       "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc5/RotomPedia_Informe_Tecnico_003.pdf"
+                   }
+               ]
+}
