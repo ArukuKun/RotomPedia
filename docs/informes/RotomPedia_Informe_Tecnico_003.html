@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<title>RotomPedia — Informe técnico 003 — RC5</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font: 10pt/1.32 "Segoe UI", sans-serif; color: #18333f; }
+h1 { color: #a9232b; font-size: 23pt; } h2 { color: #a9232b; font-size: 15pt; }
+small { color: #45616b; } code { font-size: 9pt; overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; } th, td { border: 1px solid #b8cbd1; padding: 6px; text-align: left; }
+th { background: #e7f3f6; } .page { break-before: page; } .notice { border-left: 4px solid #b42a32; padding: 10px; background: #f6f9fa; }
+.shots { display: flex; gap: 12px; align-items: flex-start; } figure { margin: 0; width: 48%; } img { max-width: 100%; max-height: 195mm; object-fit: contain; } figcaption { font-size: 9pt; }
+</style>
+<h1>RotomPedia<br>Informe técnico 003</h1>
+<p><strong>Seguimiento acumulativo RC5 · 30 nov–1 dic 2026</strong><br>
+Rama: <code>feature/v3.6-regional-atlas-ui</code> · Candidata: <code>3.6.0-rc5 / 30605</code></p>
+<div class="notice"><strong>Cierre técnico local; publicación todavía pendiente.</strong> Este informe registra evidencia, no es otro Plan Maestro.
+El único plan sigue siendo <code>docs/ROTOMPEDIA_PLAN_MAESTRO.md</code>, §5.14. Los informes 001/002 y los tags anteriores se conservan.</div>
+<h2>1. Continuidad y especificación</h2>
+<p>RC4 pública: <code>30604</code>, 222 Kotlin/44 Python, siete instrumentadas y actualización firmada RC3→RC4 registrados en el Informe 002.
+Sus fallos históricos de CI/idling también permanecen allí. No se reutilizan esos resultados como si fueran pruebas de RC5.</p>
+<p>Tras revisar RC4, el usuario autorizó RC5 y aportó la <strong>Especificación Visual 02</strong>, tres páginas.
+El PDF original está disponible localmente: <code>RotomPedia_Especificacion_Visual_RC5.pdf</code>, 176.511 bytes;
+SHA-256 <code>55af569cf2a1657c0f2b7d4777d072c17f85eb139ec1646d4728b2b450ffae78</code>.
+La referencia de Arceus guía la presentación; no autoriza extraer sus recursos ni cambiar las reglas de combate.</p>
+<h2>2. Implementación y decisiones</h2>
+<table><tr><th>Área</th><th>Resultado implementado</th></tr>
+<tr><td>Seis formas</td><td>Tokens centrales para Normal, Calor carmesí, Lavado, Frío glaciar, Ventilador y Corte. Frío usa las muestras revisadas #2F6FAE / #7FD6F7 / #D9F4FF / #F6FCFF. Tintas semánticas derivadas para contraste.</td></tr>
+<tr><td>Oscuro diseñado</td><td>Fondo #121C23, superficie #202E38, texto #E5F1F5, secundario #B2C6CF, borde sutil #354B57 y barra Normal #8F292F. Dashboard, navbar y ficha histórica ya no fuerzan superficies blancas/oscuras ajenas al modo.</td></tr>
+<tr><td>Preferencias y acceso</td><td>Forma y Claro/Oscuro/Sistema conservan stores independientes. Acción de apariencia en los dos encabezados compartidos, sin botones duplicados; se mantienen navegación y datos.</td></tr>
+<tr><td>18 tipos</td><td>Un badge compartido con símbolos y nombres blancos en ambos temas, fondo AA; Pokédex usa solo iconos con nombre accesible. Recursos Material Apache-2.0 y geometría original; aviso empaquetado. Categorías Físico/Especial/Estado con impacto/ondas/círculo dividido, sin emojis.</td></tr>
+<tr><td>Tabla aprobada</td><td>Cuatro paneles sincronizados, celdas escaladas con fuente, esquina DEF→/ATQ↓ con descripción accesible. Iconos blancos planos de 32dp y nombres blancos de 10sp en ambos modos. Fondos derivados ≥4,5:1 con blanco.</td></tr>
+<tr><td>Efectividad</td><td>×4/×2/×1/×½/×¼/×0 numéricos; ×4 magenta/ blanco AA, distinto de ×2. La tabla individual solo muestra 2/1/½/0; el motor no cambia. Fuego→Planta/Acero=4 y Fuego→Agua/Dragón=0,25 comprobados en pruebas.</td></tr></table>
+<h2 class="page">3. Revisión conjunta y evidencia</h2>
+<p>El usuario revisó la app real en el emulador y pidió corregir la esquina recortada, dar protagonismo al icono y hacer accesible el cambio de apariencia en otros menús.
+Una primera propuesta con medallones oscuros fue rechazada al compararla con la referencia. Se retiraron; Planta/Volador/Veneno/Lucha/Tierra/Psíquico reciben siluetas originales más reconocibles.
+Después se unificaron también los nombres blancos. El usuario respondió <strong>«perfecto»</strong> y autorizó continuar. Es aprobación del diseño de la tabla, no certificación de toda RC5 ni de su teléfono personal.</p>
+<p id="validation"><strong>Validación final: 240 Kotlin, cero fallos/errores/omitidas</strong>,
+unitarias forzadas, lint y builds debug/instrumentación/release correctos en <strong>5m23s</strong>.
+El recuento procede de 48 XML de resultados. Lint conserva advertencias/sugerencias, sin errores.
+<strong>44 Python y cuatro índices correctos</strong>, verificados nuevamente. No se modifican schemas, migraciones ni snapshots.</p>
+<p><strong>Instrumentación ejecutada antes de los últimos ajustes de mapas/notas:</strong> nueve pruebas API37 correctas (131,094s),
+incluidos 12 temas y diálogos, persistencia/recreación, filtros/estado, mapa/retorno, renombrado/borrado al selector y asignación de movimiento.
+Tres pruebas horizontales con fuente 150% correctas tras ajustar la altura de las cabeceras (53,055s); una captura anterior tenía la fila numérica recortada a pesar del test verde.
+Se añadió una regresión que exige una fila entera. Las pruebas aisladas y las de MainActivity se distinguen en los registros.</p>
+<p>El usuario revisa manualmente en el emulador; se respetó su petición de no mover pantallas automáticamente durante esa revisión.
+Se usaron cuentas/equipos QA locales para los pasos destructivos; no existe servicio remoto real de usuarios. Esta evidencia no certifica todos los teléfonos.</p>
+<p>El usuario aprueba la presentación de los filtros en lista. Se destaca «Confirmar selección» con el mismo estilo de botón relleno de «Aplicar y cerrar»
+y se añade flecha para volver a las secciones sin cerrar el desplegable ni aplicar el borrador. Se comprueba que la selección persiste al volver y reabrir;
+pruebas dirigidas y compilaciones correctas, dos instrumentadas correctas (11,932s). Captura: <code>docs/evidence/rc5/filter-back-button.png</code>.</p>
+<h2>4. Incidencias y límites</h2>
+<ul>
+<li>Errores iniciales de compilación corregidos: paréntesis extra de navbar y API de curvas vectoriales (<code>curveTo</code>, no <code>cubicTo</code> en PathBuilder).</li>
+<li>Una compilación simultánea falló por bloqueo de <code>R.jar</code>. No se cuenta como éxito; las compilaciones posteriores se serializan.</li>
+<li>Las pruebas se actualizaron por los nuevos rótulos y por el acceso de apariencia centralizado; los fallos de anchura de esquina y acción duplicada se corrigieron, no se ocultaron.</li>
+<li>La flakiness histórica de Robolectric no se declara resuelta. El estado definitivo exige una ejecución completa, no solo pruebas filtradas.</li>
+<li>Cuatro regresiones RC4 fallaron en preparación por falta de la cuenta QA histórica. Se conserva el fallo; una fixture QA nueva permitió después ejecutar correctamente los cuatro recorridos (63,227s), repetidos en la tanda de nueve.</li>
+<li>Una suite se canceló por reinicio del servidor; otra pasada reutilizó unitarias UP-TO-DATE. Se conservaron esos límites y se forzó una nueva ejecución (2m7s), sin atribuirle cambios posteriores.</li>
+<li>Emulador con errores de GPU/ADB, reabierto sin wipe con render software. El estado visual del emulador no permite prometer fps de un teléfono real.</li>
+<li>Sin cambios de Room/schema/migraciones, snapshots, imágenes cartográficas, modelo de cuentas ni motor de combate. Offline y expansión de mapas siguen fuera de alcance.</li>
+</ul>
+<h2>5. Puertas de entrega</h2>
+<p>El 1 dic el usuario solicita mejorar fluidez, sin adelantar el offline ya planificado. Se evitan cálculos repetidos de contraste/paleta y estilos de efectividad;
+las celdas numéricas usan un fondo simple en lugar de una Surface por celda. Pruebas dirigidas y build release correctos.
+Se instala una release local 30605 con firma original para comparación manual. El registro inicial de 90/106 frames tardíos corresponde a debug sobre emulador con render software:
+no es una medida del teléfono ni una comparación controlada; no se afirma aún un porcentaje de mejora. Offline global permanece diferido.</p>
+<p>Tras confirmar una mejor fluidez, el usuario autoriza mejorar la presentación del mapa y añadir cambio de región por desplegable.
+Se incorpora cabecera regional compartida, tarjetas, cifras del catálogo y acciones destacadas. Se conserva la memoria de búsqueda por región,
+la última región, mapas/zoom/datos y la indisponibilidad de Hisui. Pruebas dirigidas y release correctas (2m10s); APK local 30605 firmada con la clave original y abierta para revisión manual.
+Esto no amplía cobertura ni transforma la cartografía provisional en final.</p>
+<p><strong>Actualización real release RC4/30604→release RC5/30605 correcta:</strong> APK original RC4 revalidada por hash y certificado;
+se instala sin desinstalar, se registra baseline y se actualiza con <code>adb install -r</code>. Probe de igual firma compara las cuatro tablas personales completas,
+sesión/forma/apariencia, primera instalación e inodo de datos: idénticos. Fixture no vacía (3 cuentas locales, 2 equipos, 3 miembros y 1 favorito),
+incluido miembro QA nivel 50, 508 EV y Solar Beam. Se deja instalada la release RC5. Registros y JSON anonimizados en <code>docs/evidence/rc5/upgrade/</code>.</p>
+<p><strong>APK candidata:</strong> 16.828.095 bytes, no debuggable, alineación y paquete/versión comprobados.<br>
+SHA-256: <code>3ed2445089b9943393b945c22f47c9b651171f51062aed1309672743dd181ef5</code>.<br>
+Certificado original: <code>5831c434c9ab62110644c025634679dba6101a99621eac2906f1bbcba1a3f1aa</code>.</p>
+<p id="delivery">Pendiente en este hito: subida/CI y nueva pre-release verificada. Ningún tag/asset anterior se reemplaza.
+El código y este informe pueden distribuirse para seguimiento, pero no se anuncia APK pública hasta verificar su publicación y descarga.</p>
+<h3>Continuación del mapa y calidad de lectura</h3>
+<p>El usuario solicita vista ampliada oscura, panel de búsqueda, enfoque al seleccionar y marcadores con nombres al acercarse.
+Se implementan sobre los sectores aproximados de Hoenn, sin copiar recursos de PokeInfo ni extender esa precisión a otras regiones.
+Pruebas dirigidas correctas; el usuario confirma que el mapa ya se acerca a lo que buscaba.</p>
+<p>La entrega de iniciales Johto en Villa Raíz tenía registros válidos pero contexto insuficiente. Ahora se explica la Pokédex Nacional,
+200 especies de Hoenn obtenidas y elección de uno (no basta la Liga). Se documentan los once regalos/huevos del piloto con notas acotadas y procedencia en
+<code>docs/evidence/rc5/gift-context-sources.md</code>. Los pesos de slot se ocultan en regalos/intercambios/fijos; no se modifica el snapshot.
+Los requisitos de intercambios aún no comprobados se declaran pendientes. ×4 se destaca en magenta con blanco AA, sin cambiar el motor de combate.
+Pruebas dirigidas y release correctas (2m52s). A petición final del usuario, las notas muestran solo su título y «Ver más información»;
+al desplegar aparece el texto completo y «Ver menos información». Se comprueba apertura/cierre sin perder el título.
+<strong>Mapas quedan pausados en este punto</strong> hasta su fase correspondiente del Plan; no se añaden regiones ni se certifican sus posiciones.</p>
+<h2 class="page">6. Tabla aprobada en el emulador</h2>
+<figure style="width: 100%"><img src="../evidence/rc5/approved-table.png"><figcaption>Captura real del diseño aprobado: blanco uniforme en iconos/nombres, sin medallones; multiplicadores numéricos y navegación RotomPedia conservados. APK de desarrollo durante la revisión.</figcaption></figure>
+<h2 class="page">7. Frío y Ventilador · superficies oscuras coherentes</h2>
+<div class="shots">
+<figure><img src="../evidence/rc5/device-final/final-30605-FRIO-DARK-home.png"><figcaption>Frío: azul glaciar. Componentes de producción en harness, no maqueta.</figcaption></figure>
+<figure><img src="../evidence/rc5/device-final/final-30605-VENTILADOR-DARK-home.png"><figcaption>Ventilador: celeste aire. El usuario percibe una diferencia leve de color y acepta continuar.</figcaption></figure>
+</div>
+<h2 class="page">8. Filtros y horizontal</h2>
+<img src="../evidence/rc5/landscape-compact-final.png" style="max-height:75mm"><p>Horizontal real con fuente 150%: primera fila completa tras la corrección; desplazamiento del resto conservado.</p>
+<img src="../evidence/rc5/regression-device/final-30605-filter-type-options.png" style="max-height:145mm"><p>Lista de tipos, confirmación destacada y flecha para volver entre secciones sin aplicar ni cerrar el filtro. Captura de componentes reales en harness; presentación revisada con el usuario.</p>
+<h2 class="page">9. Atlas · límite de esta iteración</h2>
+<figure style="width:100%"><img src="../evidence/rc5/hoenn-redesign.png" style="max-height:180mm"><figcaption>Captura de la iteración con selector regional y tarjetas. La vista inmersiva, panel de zonas y notas se añadieron después; esta captura no se presenta como prueba de esos pasos posteriores.</figcaption></figure>
+<p>La cobertura real del piloto visible excluye registros de distribución: 171 áreas declaradas, 114 con encuentros y 154 variedades;
+el asset bruto conserva sus 115/155 y su hash. Otras regiones siguen como referencias históricas; Hisui no se habilita sin mapa disponible.
+Permanece pendiente la cartografía final, las condiciones de intercambios no documentadas, objetos/NPC por edición, expansión regional y offline global.</p>
+</html>

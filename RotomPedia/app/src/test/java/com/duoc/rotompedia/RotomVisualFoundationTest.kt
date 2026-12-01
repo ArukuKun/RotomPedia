@@ -103,12 +103,16 @@ class RotomVisualFoundationTest {
         compose.onNodeWithText("light").assertExists()
     }
 
-    @Test fun `unmigrated routes keep the legacy surface even when light is selected`() {
+    @Test fun `historical map sheet respects explicit light instead of forcing a legacy dark surface`() {
         RotomAppearanceManager.setMode(context, AppearanceMode.LIGHT)
-        compose.setContent { RotompediaTheme(legacy = true) {
-            Text(if (MaterialTheme.colorScheme.surface == Color(0xFF1E1E1E)) "legacy-safe" else "incorrect")
+        var observed = Color.Unspecified
+        compose.setContent { RotompediaTheme {
+            observed = MaterialTheme.colorScheme.surface
+            com.duoc.rotompedia.ui.screens.LocationDetailBottomSheet(
+                com.duoc.rotompedia.data.RouteLocation("qa", "Ruta QA", "kanto", "", "Referencia histórica", .2f, .2f), {}, {})
         } }
-        compose.onNodeWithText("legacy-safe").assertExists()
+        compose.onNodeWithText("Ruta QA").assertExists()
+        compose.runOnIdle { assertEquals(rotomPalette(RotomForm.NORMAL, false).reading, observed) }
     }
 
     @Test fun `portrait screens give the reader full space and show original Rotom action`() {
@@ -116,7 +120,7 @@ class RotomVisualFoundationTest {
             val density = LocalDensity.current.density
             CompositionLocalProvider(LocalDensity provides Density(density, 1.5f)) {
                 Box(Modifier.width(280.dp).height(600.dp)) {
-                    RotomScaffold("Pokédex", {}, actions = { RotomAppearanceAction() }) { Text("Contenido") }
+                    RotomScaffold("Pokédex", {}) { Text("Contenido") }
                 }
             }
         }
@@ -141,7 +145,7 @@ class RotomVisualFoundationTest {
         RotomThemeManager.setForm(context, RotomForm.FRIO)
         compose.setContent {
             val nav = rememberNavController()
-            RotompediaTheme(legacy = true) { NavHost(nav, startDestination = "maps") {
+            RotompediaTheme { NavHost(nav, startDestination = "maps") {
                 composable("maps") { MapFeatureScreen(nav) }
             } }
         }

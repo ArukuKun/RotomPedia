@@ -314,8 +314,8 @@ fun PokemonDetailContent(
                 modifier = Modifier.height(38.dp),
                 shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = if (isPlayingCry) Color(0xFFD11527) else MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = if (isPlayingCry) Color.White else MaterialTheme.colorScheme.onSecondaryContainer
+                    containerColor = if (isPlayingCry) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = if (isPlayingCry) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer
                 )
             ) {
                 Icon(
@@ -468,39 +468,7 @@ fun PokemonDetailContent(
 
 @Composable
 fun TypeChip(originalType: String, translatedType: String) {
-    val typeColor = when (originalType) {
-        "grass" -> Color(0xFF78C850)
-        "fire" -> Color(0xFFF08030)
-        "water" -> Color(0xFF6890F0)
-        "bug" -> Color(0xFFA8B820)
-        "normal" -> Color(0xFFA8A878)
-        "poison" -> Color(0xFFA040A0)
-        "electric" -> Color(0xFFF8D030)
-        "ground" -> Color(0xFFE0C068)
-        "fairy" -> Color(0xFFEE99AC)
-        "fighting" -> Color(0xFFC03028)
-        "psychic" -> Color(0xFFF85888)
-        "rock" -> Color(0xFFB8A038)
-        "ghost" -> Color(0xFF705898)
-        "ice" -> Color(0xFF98D8D8)
-        "dragon" -> Color(0xFF7038F8)
-        "dark" -> Color(0xFF705848)
-        "steel" -> Color(0xFFB8B8D0)
-        "flying" -> Color(0xFFA890F0)
-        else -> Color.Gray
-    }
-    Box(
-        modifier = Modifier
-            .background(typeColor, CircleShape)
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-    ) {
-        Text(
-            text = translatedType.uppercase(),
-            color = RotomColors.inkOn(typeColor),
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.sp
-        )
-    }
+    com.duoc.rotompedia.ui.components.PokemonTypeBadge(originalType, compact = false, label = translatedType.uppercase())
 }
 
 @Composable

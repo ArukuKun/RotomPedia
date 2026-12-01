@@ -1,0 +1,15 @@
+{
+  "firstInstallTime": 1796085981674,
+  "dataInode": 614484,
+  "usuarios-count": 3,
+  "usuarios-sha256": "e7003a748a8851d66bad66d9b980f050f1c8a785b01cae77d069cff250b7bb6e",
+  "equipos-count": 2,
+  "equipos-sha256": "4a4afff5091761e71b3bb4ed1aecd2795080bbf72fee04712365cf7a8b767a49",
+  "miembros_equipo-count": 3,
+  "miembros_equipo-sha256": "f31c0afa5c495f1b3ab39e51e1600526a23f120a4a3622fbf6a56be29afe7077",
+  "favoritos-count": 1,
+  "favoritos-sha256": "9bc368cbdc6955abe69ec73b2f7c3a8f563c756f3c8000da5b18eaa4468ff64d",
+  "rotompedia_prefs": "ca3b8b02877cd35fe488242e366416b0f05af9e59392225bb2339f595541d46b",
+  "rotom_theme_prefs": "db2cb3fe28e2c54fce50bd9c03fd2b131091229c0ceda79289527aaba47226ad",
+  "rotom_appearance_prefs": "5818428b08945d56dfce0f7d4472f2ec8367d629e7f77b4ea6371ea63466d3cb"
+}

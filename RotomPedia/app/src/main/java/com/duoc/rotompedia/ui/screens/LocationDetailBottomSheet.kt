@@ -29,6 +29,7 @@ import com.duoc.rotompedia.data.WildEncounter
 import com.duoc.rotompedia.util.RotomThemeManager
 import com.duoc.rotompedia.util.getTipoColor
 import com.duoc.rotompedia.util.traducirTipo
+import com.duoc.rotompedia.ui.theme.RotomColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,13 +38,12 @@ fun LocationDetailBottomSheet(
     onDismiss: () -> Unit,
     onPokemonClick: (Int) -> Unit
 ) {
-    val rotomForm by RotomThemeManager.currentForm.collectAsState()
-
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF161616),
+        containerColor = RotomColors.surface,
+        contentColor = RotomColors.text,
         dragHandle = {
-            BottomSheetDefaults.DragHandle(color = rotomForm.primaryColor)
+            BottomSheetDefaults.DragHandle(color = RotomColors.accent)
         },
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
     ) {
@@ -64,8 +64,8 @@ fun LocationDetailBottomSheet(
                         modifier = Modifier
                             .size(46.dp)
                             .clip(CircleShape)
-                            .background(rotomForm.primaryColor.copy(alpha = 0.2f))
-                            .border(1.dp, rotomForm.primaryColor, CircleShape),
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .border(1.dp, RotomColors.accent, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(text = location.typeEmoji, fontSize = 24.sp)
@@ -76,19 +76,19 @@ fun LocationDetailBottomSheet(
                             text = location.name,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = RotomColors.text
                         )
                         Text(
                             text = "Región de ${location.region.replaceFirstChar { it.uppercase() }}",
                             fontSize = 12.sp,
-                            color = rotomForm.accentColor,
+                            color = RotomColors.accent,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
 
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = "Cerrar", tint = Color.LightGray)
+                    Icon(Icons.Default.Close, contentDescription = "Cerrar", tint = RotomColors.muted)
                 }
             }
 
@@ -96,7 +96,7 @@ fun LocationDetailBottomSheet(
             Text(
                 text = "Datos históricos del mapa anterior: coordenadas, encuentros y objetos aún no auditados por edición.",
                 fontSize = 12.sp,
-                color = rotomForm.accentColor
+                color = RotomColors.accent
             )
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -104,12 +104,12 @@ fun LocationDetailBottomSheet(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF222222))
+                colors = CardDefaults.cardColors(containerColor = RotomColors.raised)
             ) {
                 Text(
                     text = location.description,
                     fontSize = 13.sp,
-                    color = Color.LightGray,
+                    color = RotomColors.muted,
                     lineHeight = 18.sp,
                     modifier = Modifier.padding(12.dp)
                 )
@@ -122,7 +122,7 @@ fun LocationDetailBottomSheet(
                     text = "🎒 Objetos Clave y Descubrimientos",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
-                    color = rotomForm.accentColor
+                    color = RotomColors.accent
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(
@@ -132,13 +132,13 @@ fun LocationDetailBottomSheet(
                     location.keyItems.forEach { item ->
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = Color(0xFF2A2A2A),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF3D3D3D))
+                            color = RotomColors.raised,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, RotomColors.outline)
                         ) {
                             Text(
                                 text = item,
                                 fontSize = 11.sp,
-                                color = Color.White,
+                                color = RotomColors.text,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
@@ -153,7 +153,7 @@ fun LocationDetailBottomSheet(
                 text = "🐾 Pokémon Salvajes Disponibles (${location.wildEncounters.size})",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = RotomColors.text
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -167,7 +167,7 @@ fun LocationDetailBottomSheet(
                     Text(
                         text = "No hay registros verificados para esta zona. No implica ausencia de Pokémon.",
                         fontSize = 12.sp,
-                        color = Color.Gray
+                        color = RotomColors.muted
                     )
                 }
             } else {
@@ -199,8 +199,8 @@ fun EncounterRowCard(
             .fillMaxWidth()
             .clickable(onClick = onPokemonClick),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF202020)),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF303030))
+        colors = CardDefaults.cardColors(containerColor = RotomColors.raised),
+        border = androidx.compose.foundation.BorderStroke(1.dp, RotomColors.outline)
     ) {
         Row(
             modifier = Modifier
@@ -213,7 +213,7 @@ fun EncounterRowCard(
                 modifier = Modifier
                     .size(50.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF2A2A2A)),
+                    .background(RotomColors.surface),
                 contentAlignment = Alignment.Center
             ) {
                 PokemonImage(
@@ -231,7 +231,7 @@ fun EncounterRowCard(
                 Text(
                     text = "#${encounter.pokemonId} ${encounter.pokemonName}",
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = RotomColors.text,
                     fontSize = 14.sp
                 )
 
@@ -253,17 +253,17 @@ fun EncounterRowCard(
                     Text(
                         text = "${encounter.method.iconEmoji} ${encounter.method.displayName}",
                         fontSize = 11.sp,
-                        color = Color.LightGray
+                        color = RotomColors.muted
                     )
                     Text(
                         text = "•",
                         fontSize = 11.sp,
-                        color = Color.DarkGray
+                        color = RotomColors.muted
                     )
                     Text(
                         text = "Nv. ${encounter.minLevel}${if (encounter.maxLevel > encounter.minLevel) "-${encounter.maxLevel}" else ""}",
                         fontSize = 11.sp,
-                        color = Color(0xFF69F0AE),
+                        color = RotomColors.positive,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -273,12 +273,12 @@ fun EncounterRowCard(
             Column(horizontalAlignment = Alignment.End) {
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Color(0xFFFF6D00).copy(alpha = 0.2f),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFF6D00).copy(alpha = 0.6f))
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, RotomColors.accent)
                 ) {
                     Text(
                         text = "${encounter.chancePercent}%",
-                        color = Color(0xFFFF6D00),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -288,7 +288,7 @@ fun EncounterRowCard(
                 Icon(
                     imageVector = Icons.Default.ChevronRight,
                     contentDescription = "Ver en Pokédex",
-                    tint = Color.Gray,
+                    tint = RotomColors.muted,
                     modifier = Modifier.size(16.dp)
                 )
             }

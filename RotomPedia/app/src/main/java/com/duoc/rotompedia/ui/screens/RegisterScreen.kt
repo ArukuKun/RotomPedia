@@ -37,7 +37,7 @@ fun RegisterScreen(onRegisterSuccess: () -> Unit, onNavigateToLogin: () -> Unit,
             else -> Unit
         }
     }
-    RotomScaffold("Crear cuenta", onNavigateToLogin, actions = { RotomAppearanceAction() }) {
+    RotomScaffold("Crear cuenta", onNavigateToLogin) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Tu aventura con Rotom", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)

@@ -1,0 +1,20 @@
+Release candidate 30605, non-debuggable, alignment OK
+Bytes: 16828095
+SHA-256: 3ed2445089b9943393b945c22f47c9b651171f51062aed1309672743dd181ef5
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 5831c434c9ab62110644c025634679dba6101a99621eac2906f1bbcba1a3f1aa
+Signer #1 certificate SHA-1 digest: ba54ad71c1de1a3f78de645d3ff65b8bac155e34
+Signer #1 certificate MD5 digest: af23aa81fc0c7e00f1a3147125bc566c
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 6be09b895054f4f839c5636bc899d7870b857a0956483d7b841333cb4ba5b01c
+Signer #1 public key SHA-1 digest: 54a1abc67e39fe30f4015cffc385ed43d45d0771
+Signer #1 public key MD5 digest: 7937c024e2f44b66204f763c99e1926d

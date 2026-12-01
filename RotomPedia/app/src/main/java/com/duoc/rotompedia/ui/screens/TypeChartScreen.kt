@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -29,6 +31,8 @@ import com.duoc.rotompedia.ui.components.RotomPageScaffold as Scaffold
 import com.duoc.rotompedia.ui.components.RotomPageTopBar as TopAppBar
 import com.duoc.rotompedia.util.getTipoColor
 import com.duoc.rotompedia.util.traducirTipo
+import com.duoc.rotompedia.ui.components.PokemonTypeBadge
+import com.duoc.rotompedia.ui.components.EffectivenessBadge
 
 @Composable
 fun TypeChartScreen(onNavigateBack: () -> Unit) {
@@ -45,15 +49,31 @@ internal fun TypeChartContent(modifier: Modifier = Modifier) {
     val horizontal = rememberScrollState()
     val vertical = rememberScrollState()
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-    val width = (75 * fontScale).dp
-    val height = (50 * fontScale).dp
-    Column(modifier) {
+    val width = (56 * fontScale).dp
+    BoxWithConstraints(modifier) {
+    // Keep a complete data row visible in landscape with large fonts. Width still
+    // scales for names, while the icon/name stack only needs its actual height.
+    val height = (if (maxHeight < 360.dp) 40 + 11 * fontScale else 56 * fontScale).dp
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(2.0, 1.0, .5, 0.0).forEach { EffectivenessBadge(it) }
+        }
         Row(Modifier.fillMaxWidth().height(height)) {
-            HeaderCell("Defensa →\nAtaque ↓", isColumnHeader = true,
-                modifier = Modifier.testTag("type_corner"), width = width, height = height)
+            Box(Modifier.size(width, height).testTag("type_corner")) {
+            Column(Modifier.fillMaxSize().padding(1.dp)
+                .clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                .semantics { contentDescription = "Defensa: columnas hacia la derecha. Ataque: filas hacia abajo." },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center) {
+                Text("DEF →", fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+                Text("ATQ ↓", fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+            }
+            }
             Row(Modifier.weight(1f).horizontalScroll(horizontal).testTag("type_columns")) {
                 TIPO_NAMES_EN.forEach { type ->
-                    HeaderCell(traducirTipo(type), typeColor = getTipoColor(type), modifier = Modifier.testTag("type_column_$type"), width = width, height = height)
+                    HeaderCell(traducirTipo(type), typeColor = getTipoColor(type), modifier = Modifier.testTag("type_column_$type"), width = width, height = height, type = type)
                 }
             }
         }
@@ -61,7 +81,7 @@ internal fun TypeChartContent(modifier: Modifier = Modifier) {
             Column(Modifier.width(width).fillMaxHeight().verticalScroll(vertical).testTag("type_rows")) {
                 TIPO_NAMES_EN.forEach { type ->
                     HeaderCell(traducirTipo(type), typeColor = getTipoColor(type), isColumnHeader = true,
-                        modifier = Modifier.testTag("type_row_$type"), width = width, height = height)
+                        modifier = Modifier.testTag("type_row_$type"), width = width, height = height, type = type)
                 }
             }
             Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(vertical).horizontalScroll(horizontal).testTag("type_matrix")) {
@@ -75,11 +95,16 @@ internal fun TypeChartContent(modifier: Modifier = Modifier) {
             }
         }
     }
+    }
 }
 
 @Composable
 fun HeaderCell(text: String, modifier: Modifier = Modifier, typeColor: Color = MaterialTheme.colorScheme.surfaceVariant,
-    isColumnHeader: Boolean = false, width: Dp = 75.dp, height: Dp = 50.dp) {
+    isColumnHeader: Boolean = false, width: Dp = 56.dp, height: Dp = 56.dp, type: String? = null) {
+    if (type != null) {
+        PokemonTypeBadge(type, modifier.size(width, height).padding(1.dp), vertical = true, prominentIcon = true)
+        return
+    }
     val corner = isColumnHeader && text.contains("\n")
     Box(modifier.size(width, height).padding(1.dp).clip(RoundedCornerShape(8.dp)).background(typeColor).padding(4.dp),
         contentAlignment = Alignment.Center) {
@@ -91,15 +116,6 @@ fun HeaderCell(text: String, modifier: Modifier = Modifier, typeColor: Color = M
 }
 
 @Composable
-fun EffectivenessCell(value: String, modifier: Modifier = Modifier, width: Dp = 75.dp, height: Dp = 50.dp) {
-    val (text, color) = when (value) {
-        "2" -> "2x" to Color(0xFF4CAF50).copy(alpha = 0.7f)
-        "0.5" -> "½" to Color(0xFFF44336).copy(alpha = 0.7f)
-        "0" -> "0" to Color(0xFFBDBDBD).copy(alpha = 0.7f)
-        else -> "" to Color.Transparent
-    }
-    Box(modifier.size(width, height).padding(1.dp).clip(RoundedCornerShape(8.dp)).background(color).padding(4.dp),
-        contentAlignment = Alignment.Center) {
-        Text(text, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-    }
+fun EffectivenessCell(value: String, modifier: Modifier = Modifier, width: Dp = 56.dp, height: Dp = 56.dp) {
+    EffectivenessBadge(value.toDoubleOrNull() ?: 1.0, modifier.size(width, height).padding(1.dp), fontSize = 16.sp)
 }

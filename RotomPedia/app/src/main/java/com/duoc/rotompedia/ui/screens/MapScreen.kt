@@ -64,6 +64,13 @@ fun MapFeatureScreen(navController: NavController) {
     val context = LocalContext.current
     val history = remember(context) { LastMapRegionStore(context.applicationContext) }
     var openRegion by rememberSaveable { mutableStateOf(history.lastOpenedRegion()) }
+    val regionStates = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    val changeRegion: (String) -> Unit = { region ->
+        MapRegionCatalogue.restorableRegion(region)?.let {
+            history.rememberRegion(it)
+            openRegion = it
+        }
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, history) {
         val observer = LifecycleEventObserver { _, event ->
@@ -80,24 +87,26 @@ fun MapFeatureScreen(navController: NavController) {
     BackHandler(enabled = openRegion != null, onBack = showSelector)
 
     if (openRegion != null) {
-        key(openRegion) {
+        regionStates.SaveableStateProvider(requireNotNull(openRegion)) {
             if (openRegion == "hoenn") {
                 VerifiedHoennMapScreen(
                     onNavigateBack = showSelector,
-                    onPokemonClick = { navController.navigate("pokemon_detail/$it") }
+                    onPokemonClick = { navController.navigate("pokemon_detail/$it") },
+                    onRegionSelected = changeRegion
                 )
             } else {
                 // Other regions retain the previous viewer until their atlas is rebuilt.
                     MapViewerScreen(
                         region = requireNotNull(openRegion),
                         onNavigateBack = showSelector,
-                        onPokemonClick = { navController.navigate("pokemon_detail/$it") }
+                        onPokemonClick = { navController.navigate("pokemon_detail/$it") },
+                        onRegionSelected = changeRegion
                     )
             }
         }
     } else {
         RotomScaffold("Mapas Regionales", { navController.navigateUp() },
-            actions = { RotomAppearanceAction() }) {
+            actions = {}) {
             Column(Modifier.fillMaxSize().padding(horizontal = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
@@ -114,11 +123,7 @@ fun MapFeatureScreen(navController: NavController) {
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 14.dp)
                 )
-                RegionSelectionContent(onRegionSelected = { region ->
-                    // Saving happens only after a user chooses an available region.
-                    history.rememberRegion(region)
-                    openRegion = region
-                })
+                RegionSelectionContent(onRegionSelected = changeRegion)
             }
         }
     }

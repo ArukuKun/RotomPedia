@@ -26,6 +26,7 @@ import com.duoc.rotompedia.data.explorer.ExplorerPokemon
 import com.duoc.rotompedia.data.explorer.ExplorerRegionalDex
 import com.duoc.rotompedia.data.images.PokemonImageStyle
 import com.duoc.rotompedia.ui.components.RotomCard
+import com.duoc.rotompedia.ui.components.PokemonTypeBadge
 
 /** Flat national results only. The team picker retains its grouped variety browser. */
 @Composable
@@ -84,7 +85,7 @@ private fun PokedexCard(pokemon: ExplorerPokemon, grid: Boolean, favorites: Set<
             pokemon.originLabel?.let { Text(it, fontSize = 11.sp, textAlign = TextAlign.Center) }
             if (showTechnicalName) Text("Forma: ${pokemon.slug}", fontSize = 10.sp, textAlign = TextAlign.Center)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                pokemon.types.forEach { BadgeTipo(it) }
+                pokemon.types.forEach { PokemonTypeBadge(it, iconOnly = true) }
             }
             FavoriteAction(pokemon, favorites, onFavorite)
         } else Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 80.dp),
@@ -97,7 +98,7 @@ private fun PokedexCard(pokemon: ExplorerPokemon, grid: Boolean, favorites: Set<
                 pokemon.originLabel?.let { Text(it, fontSize = 12.sp) }
                 if (showTechnicalName) Text("Forma: ${pokemon.slug}", fontSize = 11.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    pokemon.types.forEach { BadgeTipo(it) }
+                    pokemon.types.forEach { PokemonTypeBadge(it, iconOnly = true) }
                 }
             }
             FavoriteAction(pokemon, favorites, onFavorite)

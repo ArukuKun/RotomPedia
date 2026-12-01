@@ -20,7 +20,7 @@ fun LoginScreen(authViewModel: AuthViewModel = viewModel(), onNavigateToRegister
     var password by remember { mutableStateOf("") }
     var rememberAccount by remember { mutableStateOf(false) }
     val state by authViewModel.authState.collectAsState()
-    RotomScaffold("RotomPedia", actions = { RotomAppearanceAction() }) {
+    RotomScaffold("RotomPedia") {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Iniciar Sesión", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)

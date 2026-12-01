@@ -1,0 +1,17 @@
+RC5 Pokémon type icon presentation
+
+The Material symbols used by PokemonTypeBadge are provided by the existing
+AndroidX Compose Material Icons dependency. Material Design icons are licensed
+under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+Upstream: https://github.com/google/material-design-icons
+
+The ghost and dragon silhouettes are original geometric paths drawn in Canvas.
+The grass, flying, poison, fighting, ground and psychic symbols are original
+vector geometry created for RotomPedia. No icons, screenshots or artwork were extracted from
+Pokémon Legends: Arceus or another Nintendo game for this component.
+The type colors are a visual presentation palette, not alternative battle rules.
+
+Move category icons (impact, concentric waves and split circle) are original
+Canvas geometry representing the conventional Physical/Special/Status symbols.
+No game image asset is embedded for these symbols.

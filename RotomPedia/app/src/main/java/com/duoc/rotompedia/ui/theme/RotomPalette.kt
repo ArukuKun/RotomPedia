@@ -5,6 +5,8 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import com.duoc.rotompedia.util.RotomForm
 
@@ -16,46 +18,66 @@ data class RotomPalette(
     val ink: Color,
     val muted: Color,
     val outline: Color,
-    val backgroundScrim: Color
+    val backgroundScrim: Color,
+    val secondary: Color,
+    val tertiary: Color,
+    val selection: Color,
+    val onSelection: Color,
+    val outlineVariant: Color
 ) {
+    val onFrame: Color get() = RotomColors.inkOn(frame)
     fun colorScheme(dark: Boolean): ColorScheme {
         val base = if (dark) darkColorScheme() else lightColorScheme()
         return base.copy(
-            primary = accent, onPrimary = if (dark) Color(0xFF142E3C) else Color.White,
-            primaryContainer = raised, onPrimaryContainer = ink,
-            secondary = accent, onSecondary = if (dark) Color(0xFF142E3C) else Color.White,
+            primary = accent, onPrimary = RotomColors.inkOn(accent),
+            primaryContainer = selection, onPrimaryContainer = onSelection,
+            secondary = secondary, onSecondary = RotomColors.inkOn(secondary),
             secondaryContainer = raised, onSecondaryContainer = ink,
-            tertiary = accent, onTertiary = if (dark) Color(0xFF142E3C) else Color.White,
+            tertiary = tertiary, onTertiary = RotomColors.inkOn(tertiary),
             tertiaryContainer = raised, onTertiaryContainer = ink,
             background = reading, onBackground = ink, surface = reading, onSurface = ink,
             surfaceVariant = raised, onSurfaceVariant = muted,
-            surfaceContainer = raised, surfaceContainerLow = reading, surfaceContainerHigh = raised,
+            surfaceContainer = raised, surfaceContainerLow = raised, surfaceContainerHigh = raised,
             surfaceContainerHighest = raised, surfaceContainerLowest = reading,
             surfaceBright = raised, surfaceDim = reading,
-            outline = outline, outlineVariant = outline.copy(alpha = 0.6f), surfaceTint = Color.Transparent
+            outline = outline, outlineVariant = outlineVariant, surfaceTint = Color.Transparent
         )
     }
 }
 
 /** Semantic roles, not Pokémon type colors. Each form retains the same layout. */
 fun rotomPalette(form: RotomForm, dark: Boolean): RotomPalette {
-    val colors = when (form) {
-        RotomForm.NORMAL -> Triple(0xFFB63C18, 0xFF8BDEF2, 0xFF075C75)
-        RotomForm.CALOR -> Triple(0xFFA83228, 0xFFFFBD83, 0xFF873B12)
-        RotomForm.LAVADO -> Triple(0xFF155B95, 0xFF96DBFF, 0xFF075C75)
-        RotomForm.FRIO -> Triple(0xFF12656C, 0xFFA9EEED, 0xFF0C6262)
-        RotomForm.VENTILADOR -> Triple(0xFF68500B, 0xFFFFE285, 0xFF625006)
-        RotomForm.CORTE -> Triple(0xFF276336, 0xFFB5E898, 0xFF315D20)
-    }
+    val colors = rotomFormTokens(form)
+    val reading = if (dark) Color(0xFF121C23) else colors.lightBackground
+    val raised = if (dark) Color(0xFF202E38) else Color.White
+    val primary = readableColor(if (dark) colors.accent else colors.primary, reading)
+    val selected = lerp(raised, primary, if (dark) .16f else .10f)
     return RotomPalette(
-        frame = Color(0xFFB52C32), accent = Color(if (dark) colors.second else colors.third),
-        reading = Color(if (dark) 0xFF18303C else 0xFFF7FDFE),
-        raised = Color(if (dark) 0xFF213F4C else 0xFFE4F2F5),
-        ink = Color(if (dark) 0xFFF3FBFF else 0xFF142E3C),
-        muted = Color(if (dark) 0xFFBED1DA else 0xFF405E6C),
-        outline = Color(if (dark) 0xFF8CA6AF else 0xFF577883),
-        backgroundScrim = Color(if (dark) 0xFF091F2B else 0xFFD6EEF3).copy(alpha = if (dark) 0.66f else 0.3f)
+        frame = if (dark) colors.darkFrame else colors.primary, accent = primary,
+        reading = reading, raised = raised,
+        ink = Color(if (dark) 0xFFE5F1F5 else 0xFF18333F),
+        muted = Color(if (dark) 0xFFB2C6CF else 0xFF405A66),
+        outline = Color(if (dark) 0xFF77919B else 0xFF59727D),
+        backgroundScrim = reading.copy(alpha = if (dark) .90f else .35f),
+        secondary = readableColor(if (dark) colors.accent else colors.secondary, reading),
+        tertiary = readableColor(colors.accent, reading),
+        selection = selected, onSelection = readableColor(primary, selected),
+        outlineVariant = if (dark) Color(0xFF354B57) else lerp(raised, colors.primary, .22f)
     )
+}
+
+/** WCAG sRGB contrast; pale brand accents remain swatches, never unreadable text. */
+fun contrastRatio(first: Color, second: Color): Double {
+    val a = first.luminance().toDouble()
+    val b = second.luminance().toDouble()
+    return (maxOf(a, b) + .05) / (minOf(a, b) + .05)
+}
+
+internal fun readableColor(color: Color, background: Color, minimum: Double = 4.5): Color {
+    if (contrastRatio(color, background) >= minimum) return color
+    val target = RotomColors.inkOn(background)
+    return (1..100).asSequence().map { lerp(color, target, it / 100f) }
+        .firstOrNull { contrastRatio(it, background) >= minimum } ?: target
 }
 
 val LocalRotomPalette = staticCompositionLocalOf { rotomPalette(RotomForm.NORMAL, true) }

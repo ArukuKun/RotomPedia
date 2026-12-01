@@ -58,7 +58,7 @@ fun PokemonVersusScreen(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = androidx.compose.material3.LocalContentColor.current
                     )
                 },
                 navigationIcon = {
@@ -66,7 +66,7 @@ fun PokemonVersusScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Volver",
-                            tint = Color.White
+                            tint = androidx.compose.material3.LocalContentColor.current
                         )
                     }
                 }
@@ -124,7 +124,7 @@ fun PokemonVersusScreen(
                             pokemon = p2,
                             numberLabel = p2?.let { nationalNumberLabel(pokemonViewModel, it.id) }.orEmpty(),
                             isLoading = isLoadingP2,
-                            accentColor = Color(0xFFFF5252),
+                            accentColor = MaterialTheme.colorScheme.tertiary,
                             onChangeClick = { selectingForSide = 2 }
                         )
                     }
@@ -192,7 +192,7 @@ fun PokemonVersusScreen(
                                     Text(
                                         text = "${p1!!.name.replaceFirstChar { it.uppercase() }} ➔ ${p2!!.name.replaceFirstChar { it.uppercase() }}",
                                         fontSize = 11.sp,
-                                        color = Color.LightGray
+                                        color = RotomColors.muted
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     DamageMultiplierBadge(multiplier = analysis!!.p1AgainstP2Multiplier)
@@ -209,7 +209,7 @@ fun PokemonVersusScreen(
                                     Text(
                                         text = "${p2!!.name.replaceFirstChar { it.uppercase() }} ➔ ${p1!!.name.replaceFirstChar { it.uppercase() }}",
                                         fontSize = 11.sp,
-                                        color = Color.LightGray
+                                        color = RotomColors.muted
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     DamageMultiplierBadge(multiplier = analysis!!.p2AgainstP1Multiplier)
@@ -393,25 +393,14 @@ fun VersusPokemonCard(
 
 @Composable
 fun DamageMultiplierBadge(multiplier: Float) {
-    val (text, bgColor, textColor) = when {
-        multiplier >= 4.0f -> Triple("4x Súper Eficaz", Color(0xFFD50000), Color.White)
-        multiplier in 1.9f..3.9f -> Triple("2x Súper Eficaz", Color(0xFFFF6D00), Color.White)
-        multiplier == 1.0f -> Triple("1x Normal", Color(0xFF37474F), Color.White)
-        multiplier == 0.0f -> Triple("0x Inmune", Color(0xFF212121), Color.Gray)
-        else -> Triple("${multiplier}x No muy eficaz", Color(0xFF1565C0), Color.White)
-    }
-
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = bgColor
-    ) {
-        Text(
-            text = text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            color = textColor,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-        )
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        com.duoc.rotompedia.ui.components.EffectivenessBadge(multiplier.toDouble(), fontSize = 12.sp)
+        Text(when {
+            multiplier == 0f -> "Inmune"
+            multiplier > 1f -> "Súper eficaz"
+            multiplier == 1f -> "Normal"
+            else -> "No muy eficaz"
+        }, fontSize = 11.sp, color = RotomColors.muted)
     }
 }
 
@@ -446,7 +435,7 @@ fun StatComparisonRow(
                 text = "$val1",
                 fontSize = if (isTotal) 14.sp else 12.sp,
                 fontWeight = if (val1 >= val2) FontWeight.Black else FontWeight.Normal,
-                color = if (val1 > val2) color1 else Color.LightGray
+                color = RotomColors.text
             )
 
             Text(
@@ -461,7 +450,7 @@ fun StatComparisonRow(
                 text = "$val2",
                 fontSize = if (isTotal) 14.sp else 12.sp,
                 fontWeight = if (val2 >= val1) FontWeight.Black else FontWeight.Normal,
-                color = if (val2 > val1) color2 else Color.LightGray
+                color = RotomColors.text
             )
         }
 

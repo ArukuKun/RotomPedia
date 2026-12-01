@@ -31,7 +31,8 @@ import kotlin.math.roundToInt
 
 /** Same regional reference image for every edition. No unaudited pins or encounter filters. */
 @Composable
-fun MapViewerScreen(region: String, onNavigateBack: () -> Unit = {}, onPokemonClick: (Int) -> Unit = {}) {
+fun MapViewerScreen(region: String, onNavigateBack: () -> Unit = {}, onPokemonClick: (Int) -> Unit = {},
+    onRegionSelected: ((String) -> Unit)? = null) {
     val context = LocalContext.current
     val title = MapRegionCatalogue.regions.firstOrNull { it.slug == region }?.name ?: region
     val imageId = remember(region) {
@@ -40,15 +41,22 @@ fun MapViewerScreen(region: String, onNavigateBack: () -> Unit = {}, onPokemonCl
     val locations = remember(region) { RegionLocationData.getLocationsForRegion(region) }
     var selectedId by rememberSaveable(region) { mutableStateOf<String?>(null) }
     var query by rememberSaveable(region) { mutableStateOf("") }
-    RotomScaffold("Mapa de $title", onNavigateBack, actions = { RotomAppearanceAction() }) {
+    RotomScaffold("Mapa de $title", onNavigateBack) {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentPadding = PaddingValues(bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Text("Cartografía anterior · reconstrucción pendiente", style = MaterialTheme.typography.labelMedium)
-                Text("Imagen de referencia histórica; sus permisos y posiciones todavía requieren revisión. No se muestran pines como verificados.",
-                    style = MaterialTheme.typography.bodySmall)
-                if (imageId != 0) RegionalReferenceImage(imageId)
-                else Text("Cartografía todavía no disponible para esta región.")
+                RegionalAtlasHeader(region, onRegionSelected, Modifier.padding(top = 12.dp))
+                Spacer(Modifier.height(12.dp))
+                RotomCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Cartografía anterior · reconstrucción pendiente", style = MaterialTheme.typography.labelMedium)
+                        Text("Imagen de referencia histórica; sus permisos y posiciones todavía requieren revisión. No se muestran pines como verificados.",
+                            style = MaterialTheme.typography.bodySmall)
+                        if (imageId != 0) RegionalReferenceImage(imageId)
+                        else Text("Cartografía todavía no disponible para esta región.")
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
                 OutlinedTextField(query, { query = it }, label = { Text("Buscar ubicación") }, singleLine = true,
                     modifier = Modifier.fillMaxWidth())
                 Text("Ubicaciones del catálogo anterior", style = MaterialTheme.typography.titleMedium)
@@ -107,7 +115,7 @@ private fun RegionalPendingLocationSheet(location: RouteLocation, onDismiss: () 
     var historical by remember { mutableStateOf(false) }
     if (historical) {
         // Preserve access to historical content without passing it off as edition-verified data.
-        RotompediaTheme(legacy = true) {
+        RotompediaTheme {
             LocationDetailBottomSheet(location, { historical = false }, onPokemonClick)
         }
     } else ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {

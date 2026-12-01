@@ -2,6 +2,8 @@ package com.duoc.rotompedia.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -9,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FilterList
@@ -18,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,6 +30,7 @@ import com.duoc.rotompedia.data.items.ItemLabels
 import com.duoc.rotompedia.util.traducirTipo
 import com.duoc.rotompedia.viewmodel.*
 import com.duoc.rotompedia.ui.components.RotomFilterSheet
+import com.duoc.rotompedia.ui.components.PokemonTypeBadge
 
 @Composable
 fun nationalNumberLabel(viewModel: PokemonViewModel, pokemonId: Int): String {
@@ -133,7 +138,7 @@ private fun ExplorerRow(pokemon: ExplorerPokemon, selectable: Boolean, favorites
                 color = if (selectable) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
             if (label == pokemon.displayName && pokemon.isVariant) Text(pokemon.category.label, fontSize = 11.sp)
             if (selectable) Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                pokemon.types.forEach { BadgeTipo(it) }
+                pokemon.types.forEach { PokemonTypeBadge(it, iconOnly = true) }
             } else Text("Especie de los resultados siguientes", fontSize = 11.sp)
         }
         if (onFavorite != null && selectable) IconButton(onClick = { onFavorite(pokemon) }) {
@@ -150,7 +155,6 @@ private fun ExplorerSprite(pokemon: ExplorerPokemon) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ExplorerFilterDialog(applied: ExplorerFilter, allowFavorites: Boolean, eggGroups: List<ExplorerEggGroup>,
     nationalOnly: Boolean, onDismiss: () -> Unit, onApply: (ExplorerFilter) -> Unit) {
@@ -158,10 +162,17 @@ internal fun ExplorerFilterDialog(applied: ExplorerFilter, allowFavorites: Boole
     var group by remember { mutableStateOf<String?>(null) }
     val onChange: (ExplorerFilter) -> Unit = { filter = it }
     val generations = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Teselia", "Kalos", "Alola", "Galar / Hisui", "Paldea")
+    val contentScroll = key(group) { rememberScrollState() }
     RotomFilterSheet(onDismiss = onDismiss) {
         Column(Modifier.fillMaxWidth().heightIn(max = 600.dp).padding(horizontal = 16.dp)) {
-            Text(group ?: "Filtros de Pokémon", style = MaterialTheme.typography.titleMedium)
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (group != null) IconButton(onClick = { group = null }) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver a las secciones de filtros")
+                }
+                Text(group ?: "Filtros de Pokémon", style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f))
+            }
+            Column(Modifier.weight(1f, fill = false).verticalScroll(contentScroll)) {
             if (group == null) {
                 val summaries = listOf(
                     "Categoría" to filter.category.label,
@@ -176,59 +187,57 @@ internal fun ExplorerFilterDialog(applied: ExplorerFilter, allowFavorites: Boole
                 }
             }
             if (group == "Categoría") {
-            Text("Categoría", fontWeight = FontWeight.Bold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().selectableGroup()) {
                 val categories = if (nationalOnly) pokedexCategories else
                     listOf(VarietyCategory.ALL, VarietyCategory.SPECIES) + pokedexCategories.drop(1)
                 categories.forEach { category ->
-                    FilterChip(selected = filter.category == category,
+                    ExplorerFilterOption(selected = filter.category == category,
                         onClick = { onChange(filter.copy(category = category)) },
-                        label = { Text(if (nationalOnly && category == VarietyCategory.ALL) "Nacional" else category.label, fontSize = 11.sp) })
+                        label = if (nationalOnly && category == VarietyCategory.ALL) "Nacional" else category.label)
                 }
             }
             }
             if (group == "Grupo huevo") {
-            Text("Grupo huevo", fontWeight = FontWeight.Bold)
             if (eggGroups.isEmpty()) Text("No disponible", fontSize = 12.sp)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = filter.eggGroup == null, onClick = { onChange(filter.copy(eggGroup = null)) }, label = { Text("Cualquier grupo huevo") })
+            Column(Modifier.fillMaxWidth().selectableGroup()) {
+                ExplorerFilterOption(selected = filter.eggGroup == null, onClick = { onChange(filter.copy(eggGroup = null)) }, label = "Cualquier grupo huevo")
                 eggGroups.forEach { group ->
-                    FilterChip(selected = filter.eggGroup == group.slug, onClick = { onChange(filter.copy(eggGroup = group.slug)) }, label = { Text(group.label) })
+                    ExplorerFilterOption(selected = filter.eggGroup == group.slug, onClick = { onChange(filter.copy(eggGroup = group.slug)) }, label = group.label)
                 }
             }
             }
             if (group == "Generación") {
-            Text("Generación", fontWeight = FontWeight.Bold)
             Text("Generación de la especie, no de la forma regional.", style = MaterialTheme.typography.bodySmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = filter.generationId == null, onClick = { onChange(filter.copy(generationId = null)) }, label = { Text("Todas") })
+            Column(Modifier.fillMaxWidth().selectableGroup()) {
+                ExplorerFilterOption(selected = filter.generationId == null, onClick = { onChange(filter.copy(generationId = null)) }, label = "Todas")
                 generations.forEachIndexed { i, region ->
-                    FilterChip(selected = filter.generationId == i + 1, onClick = { onChange(filter.copy(generationId = i + 1)) }, label = { Text(region, fontSize = 11.sp) })
+                    ExplorerFilterOption(selected = filter.generationId == i + 1, onClick = { onChange(filter.copy(generationId = i + 1)) }, label = "Gen. ${i + 1} · $region")
                 }
             }
             }
             if (group == "Origen regional") {
-            Text("Origen regional", fontWeight = FontWeight.Bold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = filter.regionalOrigin == null, onClick = { onChange(filter.copy(regionalOrigin = null)) }, label = { Text("Todos") })
+            Column(Modifier.fillMaxWidth().selectableGroup()) {
+                ExplorerFilterOption(selected = filter.regionalOrigin == null, onClick = { onChange(filter.copy(regionalOrigin = null)) }, label = "Todos")
                 listOf("alola", "galar", "hisui", "paldea").forEach { region ->
-                    FilterChip(selected = filter.regionalOrigin == region, onClick = { onChange(filter.copy(regionalOrigin = region)) }, label = { Text(region.replaceFirstChar(Char::uppercase)) })
+                    ExplorerFilterOption(selected = filter.regionalOrigin == region, onClick = { onChange(filter.copy(regionalOrigin = region)) }, label = region.replaceFirstChar(Char::uppercase))
                 }
             }
             }
             if (group == "Tipo") {
-            Text("Tipo", fontWeight = FontWeight.Bold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().selectableGroup()) {
                 allPokemonTypes.forEach { type ->
-                    FilterChip(selected = (filter.type ?: "all") == type,
-                        onClick = { onChange(filter.copy(type = type.takeUnless { it == "all" })) }, label = { Text(traducirTipo(type), fontSize = 11.sp) })
+                    ExplorerFilterOption(selected = (filter.type ?: "all") == type,
+                        onClick = { onChange(filter.copy(type = type.takeUnless { it == "all" })) },
+                        label = if (type == "all") "Todos" else traducirTipo(type), type = type.takeUnless { it == "all" })
                 }
             }
             }
-            if (group == "Favoritos" && allowFavorites) FilterChip(selected = filter.favoritesOnly,
-                onClick = { onChange(filter.copy(favoritesOnly = !filter.favoritesOnly)) }, label = { Text("⭐ Favoritos") })
+            if (group == "Favoritos" && allowFavorites) ExplorerFilterOption(selected = filter.favoritesOnly,
+                onClick = { onChange(filter.copy(favoritesOnly = !filter.favoritesOnly)) }, label = "Solo favoritos", toggle = true)
             }
-            if (group != null) TextButton(onClick = { group = null }) { Text("Confirmar selección") }
+            if (group != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Button(onClick = { group = null }) { Text("Confirmar selección") }
+            }
             else {
                 TextButton(onClick = { filter = ExplorerFilter() }) { Text("Restablecer") }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -238,4 +247,20 @@ internal fun ExplorerFilterDialog(applied: ExplorerFilter, allowFavorites: Boole
             }
         }
     }
+}
+
+/** One full-width touch target per option; no chip grid or nested badges/text. */
+@Composable
+private fun ExplorerFilterOption(label: String, selected: Boolean, onClick: () -> Unit,
+    type: String? = null, toggle: Boolean = false) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp)
+        .selectable(selected, role = if (toggle) Role.Checkbox else Role.RadioButton, onClick = onClick)
+        .padding(horizontal = 8.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (type != null) PokemonTypeBadge(type, iconOnly = true)
+        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        if (toggle) Checkbox(checked = selected, onCheckedChange = null)
+        else RadioButton(selected = selected, onClick = null)
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 }

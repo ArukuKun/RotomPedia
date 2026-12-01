@@ -1,0 +1,2 @@
+usuarios/equipos/miembros_equipo/favoritos: before == after (SHA-256 per table); session unchanged.
+No personal records are included in this evidence.

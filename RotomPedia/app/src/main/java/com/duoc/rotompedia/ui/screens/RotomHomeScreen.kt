@@ -50,23 +50,21 @@ internal val extraDestinations = listOf(
     RotomDestination("Comparador Pokémon", "versus", Icons.Default.CompareArrows)
 )
 
-private val DashboardInk = Color(0xFF193A46)
-private val DashboardSecondary = Color(0xFF496B77)
-
 @Composable
 internal fun DashboardShortcut(destination: RotomDestination, onNavigate: (String) -> Unit) {
     Card(onClick = { onNavigate(destination.route) }, modifier = Modifier.fillMaxWidth().heightIn(min = 104.dp),
         shape = RoundedCornerShape(15.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White, contentColor = DashboardInk),
-        border = BorderStroke(1.dp, Color(0xFFCADDE0))) {
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = 104.dp).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(destination.icon, contentDescription = null, tint = Color(0xFF345966), modifier = Modifier.size(26.dp))
+            Icon(destination.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(destination.title, fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                    lineHeight = 17.sp, color = DashboardInk, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                Text("Abrir", fontSize = 11.sp, fontWeight = FontWeight.Medium, color = DashboardSecondary)
+                    lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                Text("Abrir", fontSize = 11.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -79,7 +77,7 @@ fun RotomHomeScreen(onNavigate: (String) -> Unit, onLogout: () -> Unit) {
     val context = LocalContext.current
     val tips = remember(form) { form.getTips() }
     var tip by rememberSaveable(form.name) { mutableIntStateOf(0) }
-    RotomScaffold("Inicio", actions = { RotomAppearanceAction() }) {
+    RotomScaffold("Inicio") {
         Column(Modifier.fillMaxSize().padding(horizontal = 10.dp)) {
             Text("Accesos a tus herramientas", color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 18.sp, fontWeight = FontWeight.Bold,

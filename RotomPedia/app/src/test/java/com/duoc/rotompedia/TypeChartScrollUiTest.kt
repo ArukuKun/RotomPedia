@@ -32,7 +32,7 @@ class TypeChartScrollUiTest {
         val corner = bounds("type_corner")
         val headerTop = bounds("type_column_normal").top
         scroll("type_rows", 0f, 250f)
-        scroll("type_columns", 300f, 0f)
+        scroll("type_columns", 200f, 0f)
         assertEquals(corner, bounds("type_corner"))
         assertEquals(headerTop, bounds("type_column_normal").top)
         assertEquals(corner.left, bounds("type_row_normal").left)
@@ -54,7 +54,7 @@ class TypeChartScrollUiTest {
         val restoration = StateRestorationTester(compose)
         restoration.setContent { MaterialTheme { TypeChartContent(Modifier.size(320.dp, 400.dp)) } }
         scroll("type_rows", 0f, 250f)
-        scroll("type_columns", 300f, 0f)
+        scroll("type_columns", 200f, 0f)
         val cell = bounds("type_cell_5_4")
         val corner = bounds("type_corner")
         restoration.emulateSavedInstanceStateRestore()
@@ -71,13 +71,28 @@ class TypeChartScrollUiTest {
                 MaterialTheme { TypeChartContent(Modifier.size(320.dp, 400.dp)) }
             }
         }
-        compose.onNodeWithText("Defensa →\nAtaque ↓").assertIsDisplayed()
+        compose.onNodeWithText("DEF →", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("ATQ ↓", useUnmergedTree = true).assertIsDisplayed()
         scroll("type_rows", 0f, 200f)
-        scroll("type_columns", 300f, 0f)
+        scroll("type_columns", 200f, 0f)
         assertEquals(bounds("type_column_water").left.value, bounds("type_cell_3_2").left.value, 1f)
         assertEquals(bounds("type_row_electric").top.value, bounds("type_cell_3_2").top.value, 1f)
         val corner = bounds("type_corner")
         val row = bounds("type_row_electric")
         assertEquals(corner.right - corner.left, row.right - row.left)
+    }
+
+    @Test fun `short landscape at large font leaves a complete multiplier row visible`() {
+        compose.setContent {
+            val density = LocalDensity.current.density
+            CompositionLocalProvider(LocalDensity provides Density(density, 1.5f)) {
+                MaterialTheme { TypeChartContent(Modifier.size(640.dp, 210.dp)) }
+            }
+        }
+        val matrix = bounds("type_matrix")
+        val cell = bounds("type_cell_0_0")
+        assertTrue("Whole first row must fit, not just a clipped multiplier", cell.bottom <= matrix.bottom)
+        assertTrue(cell.top >= matrix.top)
+        assertEquals(bounds("type_row_normal").bottom, cell.bottom)
     }
 }

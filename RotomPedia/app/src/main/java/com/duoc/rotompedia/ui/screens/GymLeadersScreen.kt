@@ -96,7 +96,7 @@ fun GymLeadersScreen(
                             "Líderes: $selectedRegion",
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            color = Color.White,
+                            color = LocalContentColor.current,
                             fontWeight = FontWeight.Bold
                         )
                     },
@@ -105,7 +105,7 @@ fun GymLeadersScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = "Volver",
-                                tint = Color.White
+                                tint = LocalContentColor.current
                             )
                         }
                     },
@@ -114,7 +114,7 @@ fun GymLeadersScreen(
                             Icon(
                                 imageVector = Icons.Default.Menu,
                                 contentDescription = "Filtrar",
-                                tint = Color.White
+                                tint = LocalContentColor.current
                             )
                         }
                     }
@@ -337,7 +337,7 @@ fun GymLeaderDetailDialog(leader: GymLeader, onDismiss: () -> Unit) {
                     Text(
                         text = leader.description,
                         fontSize = 13.sp,
-                        color = Color.DarkGray,
+                        color = RotomColors.muted,
                         textAlign = TextAlign.Center
                     )
                 }

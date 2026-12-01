@@ -3,8 +3,10 @@ package com.duoc.rotompedia.data
 import androidx.compose.ui.graphics.Color
 import java.util.concurrent.ConcurrentHashMap
 
-enum class MoveCategory(val displayName: String, val emoji: String, val color: Color) {
-    PHYSICAL("Físico", "💥", Color(0xFFE53935)), SPECIAL("Especial", "🔮", Color(0xFF1E88E5)), STATUS("Estado", "🛡️", Color(0xFF757575))
+enum class MoveCategory(val displayName: String, val color: Color) {
+    PHYSICAL("Físico", Color(0xFFE53935)), SPECIAL("Especial", Color(0xFF1E88E5)), STATUS("Estado", Color(0xFF757575));
+
+    val slug: String get() = name.lowercase(java.util.Locale.ROOT)
 }
 data class PokemonMove(val nameEn: String, val nameEs: String, val type: String, val category: MoveCategory,
     val power: Int? = null, val accuracy: Int? = null, val pp: Int? = null, val description: String = "",

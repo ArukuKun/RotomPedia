@@ -6,63 +6,48 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import com.duoc.rotompedia.ui.theme.rotomFormTokens
 
 enum class RotomForm(
     val displayName: String,
     val iconEmoji: String,
-    val subtitle: String,
-    val primaryColor: Color,
-    val secondaryColor: Color,
-    val accentColor: Color
+    val subtitle: String
 ) {
     NORMAL(
         displayName = "Rotom Normal",
         iconEmoji = "⚡",
-        subtitle = "Eléctrico / Fantasma",
-        primaryColor = Color(0xFFFF6D00),
-        secondaryColor = Color(0xFF2A2A2A),
-        accentColor = Color(0xFF61DAF6)
+        subtitle = "Eléctrico / Fantasma"
     ),
     CALOR(
         displayName = "Rotom Calor",
         iconEmoji = "🔥",
-        subtitle = "Eléctrico / Fuego",
-        primaryColor = Color(0xFFE53935),
-        secondaryColor = Color(0xFF332020),
-        accentColor = Color(0xFFFFA726)
+        subtitle = "Eléctrico / Fuego"
     ),
     LAVADO(
         displayName = "Rotom Lavado",
         iconEmoji = "💧",
-        subtitle = "Eléctrico / Agua",
-        primaryColor = Color(0xFF1E88E5),
-        secondaryColor = Color(0xFF1B2A3D),
-        accentColor = Color(0xFF00E5FF)
+        subtitle = "Eléctrico / Agua"
     ),
     FRIO(
         displayName = "Rotom Frío",
         iconEmoji = "❄️",
-        subtitle = "Eléctrico / Hielo",
-        primaryColor = Color(0xFF00ACC1),
-        secondaryColor = Color(0xFF192E36),
-        accentColor = Color(0xFF80DEEA)
+        subtitle = "Eléctrico / Hielo"
     ),
     VENTILADOR(
         displayName = "Rotom Ventilador",
         iconEmoji = "🌪️",
-        subtitle = "Eléctrico / Volador",
-        primaryColor = Color(0xFFFBC02D),
-        secondaryColor = Color(0xFF38351F),
-        accentColor = Color(0xFFD4E157)
+        subtitle = "Eléctrico / Volador"
     ),
     CORTE(
         displayName = "Rotom Corte",
         iconEmoji = "🌱",
-        subtitle = "Eléctrico / Planta",
-        primaryColor = Color(0xFF43A047),
-        secondaryColor = Color(0xFF1E3320),
-        accentColor = Color(0xFFAEEA00)
+        subtitle = "Eléctrico / Planta"
     );
+
+    // Legacy callers share the same brand source; semantic UI should use Material roles.
+    val primaryColor: Color get() = rotomFormTokens(this).primary
+    val secondaryColor: Color get() = rotomFormTokens(this).secondary
+    val accentColor: Color get() = rotomFormTokens(this).accent
 
     fun getTips(): List<String> {
         return when (this) {

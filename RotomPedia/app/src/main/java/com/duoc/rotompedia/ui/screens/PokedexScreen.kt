@@ -36,7 +36,6 @@ internal fun PokedexExplorerScreen(explorer: PokemonExplorerController, onNaviga
     onChoose: (ExplorerPokemon) -> Unit, favoriteIds: Set<Int> = emptySet(), onFavorite: ((ExplorerPokemon) -> Unit)? = null) {
     val filterPanel = rememberSaveable { mutableStateOf(false) }
     RotomScaffold("Pokédex", onNavigateBack, actions = {
-            RotomAppearanceAction()
             IconButton(onClick = { filterPanel.value = true }, modifier = Modifier.size(RotomDimensions.TouchTarget)) {
                 Icon(Icons.Default.FilterList, "Filtrar Pokémon")
             }

@@ -11,6 +11,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.OpenInFull
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -19,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.duoc.rotompedia.ui.theme.*
+import com.duoc.rotompedia.util.RotomThemeManager
 import com.duoc.rotompedia.data.index.IndexEnvelope
 import com.duoc.rotompedia.data.index.IndexPayload
 import com.duoc.rotompedia.data.index.IndexValidator
@@ -27,6 +33,7 @@ import com.duoc.rotompedia.di.AppContainer
 import com.duoc.rotompedia.ui.components.RotomCard
 import com.duoc.rotompedia.ui.components.RotomScaffold
 import com.duoc.rotompedia.ui.components.RotomAppearanceAction
+import com.duoc.rotompedia.ui.components.RegionalAtlasHeader
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.CancellationException
@@ -40,7 +47,8 @@ import kotlinx.coroutines.withContext
  */
 @Suppress("ProduceStateDoesNotAssignValue") // AGP 8.12.3 false positive: issuetracker 349411310; both producers assign value.
 @Composable
-fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> Unit) {
+fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> Unit,
+    onRegionSelected: ((String) -> Unit)? = null) {
     val context = LocalContext.current
     val container = remember(context) { AppContainer.get(context) }
     var reload by remember { mutableIntStateOf(0) }
@@ -68,8 +76,12 @@ fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> 
     var mapFullscreen by rememberSaveable { mutableStateOf(false) }
     var selectedLocationId by rememberSaveable { mutableStateOf<Int?>(null) }
     var selectedAreaId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var focusedLocationId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var focusRequest by rememberSaveable { mutableIntStateOf(0) }
+    var selectedQuery by rememberSaveable { mutableStateOf("") }
+    var selectedCategoryName by rememberSaveable { mutableStateOf(HoennEncounterCategory.ALL.name) }
 
-    RotomScaffold("Mapa de Hoenn", onNavigateBack, actions = { RotomAppearanceAction() }) {
+    RotomScaffold("Mapa de Hoenn", onNavigateBack) {
         val current = catalogue
         if (current == null) {
             Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
@@ -89,6 +101,8 @@ fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> 
             val locations = remember(pilot) { pilot.locations.associateBy { it.id } }
             val methods = remember(pilot) { pilot.methods.associateBy { it.id } }
             val conditions = remember(pilot) { pilot.conditions.associateBy { it.id } }
+            val encounterAreaCount = remember(pilot) { pilot.encounters.map { it.areaId }.distinct().size }
+            val encounterVarietyCount = remember(pilot) { pilot.encounters.map { it.pokemonId }.distinct().size }
             val search = remember(current, labels) { HoennAreaSearch(current, labels) }
             val category = HoennEncounterCategory.entries.firstOrNull { it.name == categoryName }
                 ?: HoennEncounterCategory.ALL
@@ -106,28 +120,38 @@ fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> 
             LazyColumn(Modifier.fillMaxSize().padding(horizontal = 10.dp).testTag("hoenn_explorer"),
                 contentPadding = PaddingValues(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 item(key = "map_and_filters") { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Explora Hoenn", style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary)
-                Text("Toca una ruta, ciudad o cueva. El mapa pertenece a Hoenn; " +
-                    "los encuentros cambian según la edición (ahora verificada: Esmeralda).", style = MaterialTheme.typography.bodySmall)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { showExplorer = !showExplorer }) {
-                        Text(if (showExplorer) "Ocultar lista" else "Buscar zonas")
+                RegionalAtlasHeader("hoenn", onRegionSelected, Modifier.padding(top = 12.dp))
+                RotomCard(Modifier.fillMaxWidth()) {
+                    Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        AtlasCount(current.pilot.areas.size, "zonas declaradas")
+                        AtlasCount(encounterAreaCount, "con encuentros")
+                        AtlasCount(encounterVarietyCount, "variedades")
                     }
-                    TextButton(onClick = { mapFullscreen = true }) { Text("Ampliar mapa") }
                 }
-                val highlightedLocationId = selectedLocationId
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                     Button(onClick = { showExplorer = true }, modifier = Modifier.weight(1f)) {
+                        Icon(Icons.Default.Search, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Buscar zonas")
+                    }
+                    OutlinedButton(onClick = { mapFullscreen = true }, modifier = Modifier.weight(1f)) {
+                        Icon(Icons.Default.OpenInFull, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Ampliar mapa")
+                    }
+                }
+                val highlightedLocationId = focusedLocationId ?: selectedLocationId
                     ?: selectedAreaId?.let { id -> pilot.areas.firstOrNull { it.id == id }?.locationId }
-                val matchingLocationIds = if (showExplorer) filtered.map { it.area.locationId }.toSet() else null
+                val matchingLocationIds: Set<Int>? = null
                 val selectMapLocation: (MapLocation) -> Unit = { location ->
                     mapFullscreen = false
+                    focusedLocationId = location.id
+                    focusRequest++
+                    selectedQuery = ""
+                    selectedCategoryName = HoennEncounterCategory.ALL.name
                     selectedAreaId = null
-                    val matchingAreas = if (showExplorer) {
-                        filtered.filter { it.area.locationId == location.id }.map { it.area }
-                    } else {
-                        pilot.areas.filter { it.locationId == location.id }
-                    }
+                    val matchingAreas = pilot.areas.filter { it.locationId == location.id }
                     if (matchingAreas.size == 1) {
                         selectedLocationId = null
                         selectedAreaId = matchingAreas.first().id
@@ -135,78 +159,73 @@ fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> 
                         selectedLocationId = location.id
                     }
                 }
-                HoennSectionMap(pilot.locations, highlightedLocationId, selectMapLocation,
-                    Modifier.fillMaxWidth(), matchingLocationIds, if (showExplorer) 205.dp else 280.dp)
+                RotomCard(Modifier.fillMaxWidth()) {
+                    HoennSectionMap(pilot.locations, highlightedLocationId, selectMapLocation,
+                        Modifier.fillMaxWidth().padding(10.dp), matchingLocationIds, 280.dp, focusRequest)
+                }
                 if (mapFullscreen) {
                     Dialog(onDismissRequest = { mapFullscreen = false },
                         properties = DialogProperties(usePlatformDefaultWidth = false)) {
-                        Surface(Modifier.fillMaxSize().padding(8.dp), shape = RoundedCornerShape(16.dp)) {
-                            BoxWithConstraints(Modifier.fillMaxSize().padding(8.dp)) {
-                                val availableHeight = (maxHeight - 135.dp).coerceAtLeast(120.dp)
+                        val form by RotomThemeManager.currentForm.collectAsState()
+                        val palette = remember(form) { rotomPalette(form, true) }
+                        val scheme = remember(palette) { palette.colorScheme(true) }
+                        CompositionLocalProvider(LocalRotomPalette provides palette) {
+                        MaterialTheme(colorScheme = scheme) {
+                        RotomSystemBars(palette, scheme)
+                        Surface(Modifier.fillMaxSize(), color = scheme.background) {
+                            BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp)) {
+                                val availableHeight = (maxHeight - 220.dp).coerceAtLeast(100.dp)
                                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Región de Hoenn", style = MaterialTheme.typography.titleLarge)
-                                        TextButton(onClick = { mapFullscreen = false }) { Text("Cerrar") }
+                                         Text("Región de Hoenn", style = MaterialTheme.typography.titleLarge)
+                                         TextButton(onClick = { mapFullscreen = false }) { Text("Cerrar") }
                                     }
                                     HoennSectionMap(pilot.locations, highlightedLocationId, selectMapLocation,
-                                        Modifier.fillMaxWidth(), matchingLocationIds, availableHeight)
+                                        Modifier.fillMaxWidth(), matchingLocationIds, availableHeight, focusRequest, fillViewport = true)
+                                    OutlinedButton(onClick = { mapFullscreen = false; showExplorer = true }) {
+                                        Icon(Icons.Default.Search, null, Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Buscar zonas")
+                                    }
                                 }
                             }
                         }
-                    }
-                }
-                if (showExplorer) {
-                        OutlinedTextField(query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Buscar zona o Pokémon") }, singleLine = true)
-                    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(supportedCategories, key = { it.name }) { option ->
-                            FilterChip(selected = category == option, onClick = { categoryName = option.name },
-                                label = { Text(option.title) })
+                        }
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = withEncounters, onCheckedChange = { withEncounters = it })
-                        Text("Solo zonas con registros", style = MaterialTheme.typography.bodySmall)
-                    }
-                    Text("${filtered.size} de ${pilot.areas.size} áreas declaradas · ${category.title}",
-                        style = MaterialTheme.typography.labelSmall)
-                    if (query.isNotBlank() || category != HoennEncounterCategory.ALL || !withEncounters) {
-                        TextButton(onClick = {
-                            query = ""
-                            categoryName = HoennEncounterCategory.ALL.name
-                            withEncounters = true
-                        }) { Text("Limpiar búsqueda y filtros") }
-                    }
-                    if (filtered.isEmpty()) Text("Sin resultados verificados con estos filtros.",
-                        style = MaterialTheme.typography.bodySmall)
-                } else {
-                    Text("Selecciona una zona del mapa para consultar Pokémon y objetos por edición. " +
-                        "También puedes buscar por nombre o número nacional.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                    RotomCard(Modifier.fillMaxWidth()) {
+                        Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Icon(Icons.Default.Explore, null, tint = MaterialTheme.colorScheme.primary)
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Tu próxima parada", style = MaterialTheme.typography.titleSmall)
+                                Text("Toca una ruta, ciudad o cueva para consultar sus encuentros por edición. " +
+                                    "Usa Buscar zonas para elegir una ubicación exacta; los datos de objetos siguen pendientes.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
                 } }
-                if (showExplorer) {
-                        items(filtered, key = { it.area.id }) { result ->
-                            val area = result.area
-                            RotomCard(onClick = { selectedAreaId = area.id }, modifier = Modifier.fillMaxWidth()) {
-                                Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                                    Text(areaDisplay(area, locations[area.locationId]), fontWeight = FontWeight.SemiBold,
-                                        maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                    Text(if (result.recordCount > 0) "${result.varietyCount} variedades · ${result.recordCount} registros"
-                                    else "Sin registros en la fuente para Esmeralda (no significa área sin Pokémon)",
-                                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                        }
-                }
             }
+            if (showExplorer) HoennSearchSheet(query, { query = it }, filtered, locations,
+                supportedCategories, category, { categoryName = it.name }, withEncounters, { withEncounters = it },
+                pilot.areas.size,
+                onClear = { query = ""; categoryName = HoennEncounterCategory.ALL.name; withEncounters = true },
+                onDismiss = { showExplorer = false }, onSelect = { area ->
+                    focusedLocationId = area.locationId
+                    focusRequest++
+                    selectedQuery = query
+                    selectedCategoryName = category.name
+                    selectedLocationId = null
+                    selectedAreaId = area.id
+                    showExplorer = false
+                })
             selectedLocationId?.let { id ->
                 pilot.locations.firstOrNull { it.id == id }?.let { location ->
                     HoennLocationAreasSheet(location,
-                        if (showExplorer) filtered.filter { it.area.locationId == id }.map { it.area }
-                        else pilot.areas.filter { it.locationId == id },
+                        pilot.areas.filter { it.locationId == id },
                         current, onDismiss = { selectedLocationId = null },
                         onAreaClick = { selectedLocationId = null; selectedAreaId = it })
                 }
@@ -214,12 +233,83 @@ fun VerifiedHoennMapScreen(onNavigateBack: () -> Unit, onPokemonClick: (Int) -> 
             selectedAreaId?.let { id ->
                 pilot.areas.firstOrNull { it.id == id }?.let { area ->
                     HoennAreaSheet(area, locations[area.locationId], current.area(id, pilot.versionId),
-                        search.encountersForArea(id, if (showExplorer) query else "",
-                            if (showExplorer) category else HoennEncounterCategory.ALL),
+                        search.encountersForArea(id, selectedQuery,
+                            HoennEncounterCategory.valueOf(selectedCategoryName)),
                         methods, conditions, labels,
-                        if (showExplorer) category else HoennEncounterCategory.ALL,
-                        if (showExplorer) query else "", onDismiss = { selectedAreaId = null },
+                        HoennEncounterCategory.valueOf(selectedCategoryName),
+                        selectedQuery, onDismiss = { selectedAreaId = null },
                         onPokemonClick = { selectedAreaId = null; onPokemonClick(it) })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.AtlasCount(value: Int, label: String) {
+    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value.toString(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.labelSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun HoennSearchSheet(query: String, onQueryChange: (String) -> Unit,
+    results: List<HoennAreaResult>, locations: Map<Int, MapLocation>,
+    categories: List<HoennEncounterCategory>, category: HoennEncounterCategory,
+    onCategoryChange: (HoennEncounterCategory) -> Unit, withEncounters: Boolean,
+    onWithEncountersChange: (Boolean) -> Unit, areaCount: Int, onClear: () -> Unit,
+    onDismiss: () -> Unit, onSelect: (MapArea) -> Unit) {
+    val positionedIds = remember(locations) {
+        HoennSections.linked(locations.values.toList()).map { it.second.id }.toSet()
+    }
+    ModalBottomSheet(onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurface) {
+        Column(Modifier.fillMaxWidth().fillMaxHeight(.9f).imePadding().padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Buscar zonas", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                TextButton(onClick = onDismiss) { Text("Cerrar") }
+            }
+            LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("hoenn_area_search"),
+                contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(key = "search_controls") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Elige una zona para centrar el mapa y abrir su ficha. Las posiciones son aproximadas.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(query, onValueChange = onQueryChange, modifier = Modifier.fillMaxWidth(),
+                label = { Text("Buscar zona o Pokémon") }, singleLine = true)
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(categories, key = { it.name }) { option ->
+                    FilterChip(selected = category == option, onClick = { onCategoryChange(option) },
+                        label = { Text(option.title) })
+                }
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = withEncounters, onCheckedChange = onWithEncountersChange)
+                Text("Solo zonas con registros", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                TextButton(onClick = onClear) { Text("Limpiar") }
+            }
+            Text("${results.size} de $areaCount áreas declaradas", style = MaterialTheme.typography.labelMedium)
+            }
+            }
+                if (results.isEmpty()) item { Text("Sin resultados verificados con estos filtros.") }
+                items(results, key = { it.area.id }) { result ->
+                    RotomCard(Modifier.fillMaxWidth(), onClick = { onSelect(result.area) }) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(areaDisplay(result.area, locations[result.area.locationId]),
+                                fontWeight = FontWeight.SemiBold)
+                            Text(if (result.recordCount > 0) "${result.varietyCount} variedades · ${result.recordCount} registros"
+                                else "Sin registros en la fuente para Esmeralda (no significa área sin Pokémon)",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (result.area.locationId !in positionedIds) Text("Ficha disponible · posición en preparación",
+                                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
             }
         }
@@ -291,8 +381,11 @@ internal fun HoennAreaSheet(area: MapArea, location: MapLocation?, data: AreaEnc
                     }
                     if (query.isNotBlank()) Text("Filtro de búsqueda: ${query.trim()}",
                         style = MaterialTheme.typography.labelSmall)
-                    Text("Cada método tiene sus propios encuentros. Los porcentajes son pesos " +
-                        "de slot, no una tasa global de captura.",
+                    Text(if (visibleRows.any { AtlasEncounterPresentation.usesRandomSlots(methods[it.methodId]?.slug.orEmpty()) })
+                        "Cada método tiene sus propios encuentros. Los porcentajes aleatorios son pesos de slot, no una tasa de captura."
+                        else if (visibleRows.any { AtlasEncounterMethods.family(methods[it.methodId]?.slug.orEmpty()) == AtlasEncounterFamily.GIFT })
+                            "Los regalos, huevos e intercambios requieren condiciones concretas; no son apariciones aleatorias."
+                        else "Consulta las condiciones de este encuentro; un registro no garantiza que esté disponible durante toda la aventura.",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -312,11 +405,20 @@ internal fun HoennAreaSheet(area: MapArea, location: MapLocation?, data: AreaEnc
                             color = MaterialTheme.colorScheme.primary)
                     }
                     byMethod.forEach { (methodId, encounters) ->
+                        val methodSlug = methods[methodId]?.slug.orEmpty()
+                        val acquisitionNotes = encounters.mapNotNull { HoennAcquisitionNotes.forEncounter(it, methodSlug) }.distinct()
                         item(key = "method_$methodId") {
                             Text(methodDisplay(methods[methodId]), fontWeight = FontWeight.SemiBold)
-                            data.methodRates.firstOrNull { it.methodId == methodId }?.let { rate ->
+                            data.methodRates.firstOrNull { it.methodId == methodId && AtlasEncounterPresentation.usesRandomSlots(methodSlug) }?.let { rate ->
                                 Text("Frecuencia de activación del método: ${rate.rate}%",
-                                    style = MaterialTheme.typography.labelSmall)
+                                     style = MaterialTheme.typography.labelSmall)
+                            }
+                            if (family == AtlasEncounterFamily.GIFT) {
+                                acquisitionNotes.forEach { note ->
+                                    AcquisitionNoteCard(note)
+                                }
+                                if (acquisitionNotes.isEmpty()) Text("El requisito concreto de esta entrega o intercambio todavía no está documentado.",
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         items(encounters, key = { it.id }) { encounter ->
@@ -331,9 +433,7 @@ internal fun HoennAreaSheet(area: MapArea, location: MapLocation?, data: AreaEnc
                                     } ?: "Variedad de ID interno ${encounter.pokemonId}",
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.SemiBold)
-                                    val levels = if (encounter.minLevel == encounter.maxLevel)
-                                        "${encounter.minLevel}" else "${encounter.minLevel}–${encounter.maxLevel}"
-                                    Text("Nv. $levels" + (encounter.chance?.let { " · Peso de slot: $it%" } ?: ""),
+                                     Text(AtlasEncounterPresentation.levelAndChance(encounter, methodSlug),
                                         style = MaterialTheme.typography.bodySmall)
                                     encounter.conditionIds.forEach { id ->
                                         conditions[id]?.let { condition ->
@@ -362,6 +462,22 @@ internal fun HoennAreaSheet(area: MapArea, location: MapLocation?, data: AreaEnc
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AcquisitionNoteCard(note: AcquisitionNote) {
+    var expanded by rememberSaveable(note.title, note.explanation) { mutableStateOf(false) }
+    Surface(color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(note.title, style = MaterialTheme.typography.titleSmall)
+            if (expanded) Text(note.explanation, style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = { expanded = !expanded }) {
+                Text(if (expanded) "Ver menos información" else "Ver más información")
             }
         }
     }

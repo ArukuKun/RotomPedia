@@ -174,7 +174,7 @@ fun MemberStatEditorDialog(
                             Icon(Icons.Default.Share, contentDescription = "Exportar", tint = RotomColors.accent)
                         }
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "Cerrar", tint = Color.LightGray)
+                            Icon(Icons.Default.Close, contentDescription = "Cerrar", tint = RotomColors.muted)
                         }
                     }
                 }
@@ -280,7 +280,7 @@ fun MemberStatEditorDialog(
                                         val modText = if (inc != null) {
                                             "+${inc.shortName} / -${dec?.shortName}"
                                         } else "Neutra"
-                                        Text(modText, fontSize = 10.sp, color = Color.LightGray)
+                                        Text(modText, fontSize = 10.sp, color = RotomColors.muted)
                                     }
                                 }
                             }
@@ -613,6 +613,7 @@ fun MemberStatEditorDialog(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun MoveSlotCard(
     slotIndex: Int,
@@ -662,28 +663,14 @@ internal fun MoveSlotCard(
                         )
                     }
                     Spacer(modifier = Modifier.height(4.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         BadgeTipo(tipo = moveObj.type)
-                        Surface(
-                            shape = RoundedCornerShape(4.dp),
-                            color = moveObj.category.color.copy(alpha = 0.2f),
-                            border = BorderStroke(1.dp, moveObj.category.color)
-                        ) {
-                            Text(
-                                text = "${moveObj.category.emoji} ${moveObj.category.displayName}",
-                                color = moveObj.category.color,
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
-                            )
-                        }
+                        com.duoc.rotompedia.ui.components.MoveCategoryBadge(moveObj.category.slug, compact = true)
                         Text(
                             text = "Pot: ${moveObj.power ?: "-"} • Prec: ${moveObj.accuracy?.let { "$it%" } ?: "-"} • PP: ${moveObj.pp ?: "—"}",
                             fontSize = 10.sp,
-                            color = Color.LightGray
+                            color = RotomColors.muted
                         )
                     }
                     if (moveObj.description.isNotBlank()) {

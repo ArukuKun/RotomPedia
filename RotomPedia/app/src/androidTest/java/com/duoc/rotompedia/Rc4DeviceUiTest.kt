@@ -68,6 +68,11 @@ class Rc4DeviceUiTest {
         compose.onNodeWithText("Fuego", substring = false).performScrollTo().performClick()
         compose.runOnIdle { assertEquals("electric", applied.type); assertEquals(0, count) }
         capture("filter-type-options")
+        compose.onNodeWithContentDescription("Volver a las secciones de filtros").performClick()
+        compose.onNodeWithText("Filtros de Pokémon").assertIsDisplayed()
+        compose.runOnIdle { assertEquals("electric", applied.type); assertEquals(0, count) }
+        compose.onNodeWithText("Tipo", substring = false).performScrollTo().performClick()
+        compose.onNode(hasText("Fuego", substring = false) and isSelectable()).performScrollTo().assertIsSelected()
         compose.onNodeWithText("Confirmar selección").performClick()
         compose.onNodeWithText("Aplicar y cerrar").assertIsDisplayed()
         capture("filter-summary-draft")

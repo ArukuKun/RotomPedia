@@ -1,0 +1,239 @@
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+com.duoc.rotompedia.Rc4AppAcceptanceTest:
+INSTRUMENTATION_STATUS: test=productionTeamMoveSelectionUsesApprovedPokemonScreen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionTeamMoveSelectionUsesApprovedPokemonScreen(Rc4AppAcceptanceTest.kt:176)
+
+INSTRUMENTATION_STATUS: stream=
+Error in productionTeamMoveSelectionUsesApprovedPokemonScreen(com.duoc.rotompedia.Rc4AppAcceptanceTest):
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionTeamMoveSelectionUsesApprovedPokemonScreen(Rc4AppAcceptanceTest.kt:176)
+
+INSTRUMENTATION_STATUS: test=productionTeamMoveSelectionUsesApprovedPokemonScreen
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=productionMapRemembersRegionAndDetailOrigin
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionMapRemembersRegionAndDetailOrigin(Rc4AppAcceptanceTest.kt:151)
+
+INSTRUMENTATION_STATUS: stream=
+Error in productionMapRemembersRegionAndDetailOrigin(com.duoc.rotompedia.Rc4AppAcceptanceTest):
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionMapRemembersRegionAndDetailOrigin(Rc4AppAcceptanceTest.kt:151)
+
+INSTRUMENTATION_STATUS: test=productionMapRemembersRegionAndDetailOrigin
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=productionPokedexFiltersBackAndTabState
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionPokedexFiltersBackAndTabState(Rc4AppAcceptanceTest.kt:69)
+
+INSTRUMENTATION_STATUS: stream=
+Error in productionPokedexFiltersBackAndTabState(com.duoc.rotompedia.Rc4AppAcceptanceTest):
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionPokedexFiltersBackAndTabState(Rc4AppAcceptanceTest.kt:69)
+
+INSTRUMENTATION_STATUS: test=productionPokedexFiltersBackAndTabState
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=productionDeleteReturnsToTeamSelector
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.duoc.rotompedia.Rc4AppAcceptanceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionDeleteReturnsToTeamSelector(Rc4AppAcceptanceTest.kt:122)
+
+INSTRUMENTATION_STATUS: stream=
+Error in productionDeleteReturnsToTeamSelector(com.duoc.rotompedia.Rc4AppAcceptanceTest):
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionDeleteReturnsToTeamSelector(Rc4AppAcceptanceTest.kt:122)
+
+INSTRUMENTATION_STATUS: test=productionDeleteReturnsToTeamSelector
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 14.691
+There were 4 failures:
+1) productionTeamMoveSelectionUsesApprovedPokemonScreen(com.duoc.rotompedia.Rc4AppAcceptanceTest)
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionTeamMoveSelectionUsesApprovedPokemonScreen(Rc4AppAcceptanceTest.kt:176)
+2) productionMapRemembersRegionAndDetailOrigin(com.duoc.rotompedia.Rc4AppAcceptanceTest)
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionMapRemembersRegionAndDetailOrigin(Rc4AppAcceptanceTest.kt:151)
+3) productionPokedexFiltersBackAndTabState(com.duoc.rotompedia.Rc4AppAcceptanceTest)
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionPokedexFiltersBackAndTabState(Rc4AppAcceptanceTest.kt:69)
+4) productionDeleteReturnsToTeamSelector(com.duoc.rotompedia.Rc4AppAcceptanceTest)
+java.lang.IllegalArgumentException: Usuario no v├ílido
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository.signIn(SessionRepository.kt:42)
+	at com.duoc.rotompedia.data.repository.DefaultSessionRepository$signIn$1.invokeSuspend(SessionRepository.kt:16)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-196fbd9f2b8c9b50e176a20ee200de6b14934c9c:1)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.fixture(Rc4AppAcceptanceTest.kt:48)
+	at com.duoc.rotompedia.Rc4AppAcceptanceTest.productionDeleteReturnsToTeamSelector(Rc4AppAcceptanceTest.kt:122)
+
+FAILURES!!!
+Tests run: 4,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1

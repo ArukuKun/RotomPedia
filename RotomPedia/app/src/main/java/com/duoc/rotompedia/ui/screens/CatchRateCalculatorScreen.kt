@@ -196,18 +196,7 @@ fun CatchRateCalculatorScreen(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     selectedTypes.forEach { type ->
-                                        Surface(
-                                            shape = RoundedCornerShape(8.dp),
-                                            color = getTipoColor(type).copy(alpha = 0.85f)
-                                        ) {
-                                            Text(
-                                                text = traducirTipo(type),
-                                                color = RotomColors.text,
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
-                                            )
-                                        }
+                                        com.duoc.rotompedia.ui.components.PokemonTypeBadge(type)
                                     }
                                 }
                                 Spacer(modifier = Modifier.height(4.dp))

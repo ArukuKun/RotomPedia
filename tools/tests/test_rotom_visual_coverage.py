@@ -9,7 +9,7 @@ SCREENS = KOTLIN / 'ui/screens'
 
 
 class RotomVisualCoverageTests(unittest.TestCase):
-    def test_live_home_route_uses_new_home_and_legacy_is_scoped_only_to_deferred_cartography(self):
+    def test_live_home_and_historical_map_access_use_the_common_frame_without_forced_dark(self):
         main = (KOTLIN / 'MainActivity.kt').read_text(encoding='utf-8')
         self.assertIn('RotomHomeScreen(', main)
         self.assertNotIn('fun MenuButton(', main)
@@ -17,6 +17,7 @@ class RotomVisualCoverageTests(unittest.TestCase):
         reference = (SCREENS / 'RegionalReferenceMapScreen.kt').read_text(encoding='utf-8')
         self.assertIn('RotomScaffold(', reference)
         self.assertIn('LocationDetailBottomSheet(', reference)  # historical access preserved, not edition-verified
+        self.assertNotIn('legacy = true', reference)
         self.assertIn('pokemon_moves/{pokemonId}', main)
         self.assertIn('onMovesClick =', main)
 
@@ -35,8 +36,8 @@ class RotomVisualCoverageTests(unittest.TestCase):
         pattern = re.compile(r'(?:containerColor\s*=|\.background\()\s*Color\(0xFF(?:' + neutral + r')\)')
         found = []
         for path in SCREENS.glob('*.kt'):
-            if path.name in {'MapScreen.kt', 'LocationDetailBottomSheet.kt'}:
-                continue  # Explicitly deferred, not silently claimed as migrated.
+            if path.name == 'MapScreen.kt':
+                continue  # Unused legacy viewer; active regional/historical sheets are guarded.
             for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
                 if pattern.search(line):
                     found.append(f'{path.name}:{n}: {line.strip()}')

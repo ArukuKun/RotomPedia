@@ -41,4 +41,55 @@ class Rc4FilterUiTest {
         compose.onNodeWithText("Aplicar y cerrar").performClick()
         compose.runOnIdle { assertEquals(ExplorerFilter(), applied); assertEquals(1, applyCount); assertFalse(open) }
     }
+
+    @Test fun `type choices use full width list rows and last option remains selectable before applying`() {
+        var applied = ExplorerFilter()
+        compose.setContent { RotompediaTheme {
+            ExplorerFilterDialog(applied, false, emptyList(), true, {}, { applied = it })
+        } }
+        compose.onNodeWithText("Tipo", substring = false).performScrollTo().performClick()
+        val fire = compose.onNode(hasText("Fuego", substring = false) and isSelectable())
+        val water = compose.onNode(hasText("Agua", substring = false) and isSelectable())
+        fire.performScrollTo()
+        val first = fire.getUnclippedBoundsInRoot()
+        val second = water.getUnclippedBoundsInRoot()
+        assertEquals(first.left, second.left)
+        assertEquals(first.right, second.right)
+        assertTrue(second.top >= first.bottom)
+        compose.onNode(hasText("Hada", substring = false) and isSelectable()).performScrollTo().performClick()
+        compose.runOnIdle { assertNull(applied.type) }
+        compose.onNodeWithText("Confirmar selección").performClick()
+        compose.onNodeWithText("Aplicar y cerrar").performClick()
+        compose.runOnIdle { assertEquals("fairy", applied.type) }
+    }
+
+    @Test fun `icon only type badge keeps accessible name without a visible text label`() {
+        compose.setContent { RotompediaTheme {
+            com.duoc.rotompedia.ui.components.PokemonTypeBadge("grass", iconOnly = true)
+        } }
+        compose.onNodeWithText("Planta", substring = false).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Planta").assertIsDisplayed()
+    }
+
+    @Test fun `section back returns to filter menu without dismissing or applying the draft`() {
+        var applied = ExplorerFilter(type = "electric")
+        var dismissed = false
+        var applyCount = 0
+        compose.setContent { RotompediaTheme {
+            ExplorerFilterDialog(applied, true, emptyList(), true,
+                { dismissed = true }, { applied = it; applyCount++ })
+        } }
+        compose.onNodeWithText("Tipo", substring = false).performScrollTo().performClick()
+        compose.onNode(hasText("Fuego", substring = false) and isSelectable()).performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Volver a las secciones de filtros").performClick()
+        compose.onNodeWithText("Filtros de Pokémon").assertIsDisplayed()
+        compose.runOnIdle { assertFalse(dismissed); assertEquals(0, applyCount); assertEquals("electric", applied.type) }
+        compose.onNodeWithText("Categoría", substring = false).performScrollTo().performClick()
+        compose.onNodeWithText("Confirmar selección").assertHasClickAction().performClick()
+        compose.onNodeWithText("Tipo", substring = false).performScrollTo().performClick()
+        compose.onNode(hasText("Fuego", substring = false) and isSelectable()).performScrollTo().assertIsSelected()
+        compose.onNodeWithText("Confirmar selección").performClick()
+        compose.onNodeWithText("Aplicar y cerrar").performClick()
+        compose.runOnIdle { assertEquals(1, applyCount); assertEquals("fire", applied.type); assertFalse(dismissed) }
+    }
 }

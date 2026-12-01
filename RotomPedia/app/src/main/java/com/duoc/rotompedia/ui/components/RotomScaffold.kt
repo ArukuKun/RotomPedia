@@ -64,9 +64,9 @@ fun RotomTopBar(title: String, onNavigateBack: (() -> Unit)?, actions: @Composab
         if (onNavigateBack != null) IconButton(onClick = onNavigateBack, modifier = Modifier.size(RotomDimensions.TouchTarget)) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, "Volver")
         }
-    }, actions = { actions(); RotomFaceAction() }, colors = TopAppBarDefaults.topAppBarColors(
-        containerColor = LocalRotomPalette.current.frame, titleContentColor = Color.White,
-        navigationIconContentColor = Color.White, actionIconContentColor = Color.White))
+    }, actions = { actions(); RotomAppearanceAction(); RotomFaceAction() }, colors = TopAppBarDefaults.topAppBarColors(
+        containerColor = LocalRotomPalette.current.frame, titleContentColor = LocalRotomPalette.current.onFrame,
+        navigationIconContentColor = LocalRotomPalette.current.onFrame, actionIconContentColor = LocalRotomPalette.current.onFrame))
 }
 
 @Composable
@@ -118,10 +118,10 @@ private fun RotomReadingPanel(modifier: Modifier, content: @Composable BoxScope.
 
 @Composable
 fun RotomCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val colors = CardDefaults.cardColors(containerColor = if (MaterialTheme.colorScheme.surface.luminance() > .5f) Color.White else MaterialTheme.colorScheme.surfaceContainer,
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer,
         contentColor = MaterialTheme.colorScheme.onSurface)
     val shape = RoundedCornerShape(RotomDimensions.CardCorner)
-    val border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f))
+    val border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     if (onClick == null) Card(modifier, shape = shape, colors = colors, border = border, content = content)
     else Card(onClick, modifier, shape = shape, colors = colors, border = border, content = content)
 }

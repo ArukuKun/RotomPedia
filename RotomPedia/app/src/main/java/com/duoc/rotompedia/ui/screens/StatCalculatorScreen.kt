@@ -627,7 +627,7 @@ fun StatRowControl(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(text = "EV: $ev", fontSize = 11.sp, color = Color.LightGray, modifier = Modifier.width(55.dp))
+                Text(text = "EV: $ev", fontSize = 11.sp, color = RotomColors.muted, modifier = Modifier.width(55.dp))
                 Slider(
                     value = ev.toFloat(),
                     onValueChange = { onEvChange((it.toInt() / 4) * 4) },

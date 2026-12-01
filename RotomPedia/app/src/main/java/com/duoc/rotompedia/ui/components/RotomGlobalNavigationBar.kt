@@ -30,7 +30,8 @@ internal fun primaryNavRoute(route: String?): String = when {
 
 @Composable
 fun RotomGlobalNavigationBar(currentRoute: String?, onNavigate: (String) -> Unit) {
-    NavigationBar(containerColor = Color.White, contentColor = Color(0xFF254652),
+    val colors = MaterialTheme.colorScheme
+    NavigationBar(containerColor = colors.surfaceContainer, contentColor = colors.onSurface,
         tonalElevation = 0.dp, modifier = Modifier.testTag("rotom_global_nav")) {
         val active = primaryNavRoute(currentRoute)
         mainNavDestinations.forEach { item ->
@@ -39,11 +40,11 @@ fun RotomGlobalNavigationBar(currentRoute: String?, onNavigate: (String) -> Unit
                 icon = { Icon(item.icon, contentDescription = item.label) },
                 label = { Text(item.label, maxLines = 1) }, alwaysShowLabel = true,
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFFAE3A2D),
-                    selectedTextColor = Color(0xFFAE3A2D),
-                    indicatorColor = Color(0xFFFFE9E3),
-                    unselectedIconColor = Color(0xFF345A66),
-                    unselectedTextColor = Color(0xFF345A66)))
+                    selectedIconColor = colors.onPrimaryContainer,
+                    selectedTextColor = colors.primary,
+                    indicatorColor = colors.primaryContainer,
+                    unselectedIconColor = colors.onSurfaceVariant,
+                    unselectedTextColor = colors.onSurfaceVariant))
         }
     }
 }

@@ -7,9 +7,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.platform.app.InstrumentationRegistry
 import com.duoc.rotompedia.di.AppContainer
+import com.duoc.rotompedia.data.repository.PreferencesSessionStore
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
+import org.junit.After
 import org.junit.runner.RunWith
 import java.io.File
 import kotlinx.coroutines.runBlocking
@@ -21,10 +23,56 @@ import kotlinx.coroutines.flow.first
 @RunWith(AndroidJUnit4::class)
 class Rc4AppAcceptanceTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+    private var previousUsername: String? = null
+    private var previousRemember = false
+    private var switchedAccount = false
+    private val preservationName get() = InstrumentationRegistry.getArguments().getString("preservationTeam", "RC3_Preservar")
+
+    @After fun restoreAccountAfterExplicitQaRun() {
+        if (!switchedAccount) return
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        runBlocking {
+            val sessions = AppContainer.get(context).sessions
+            previousUsername?.let { sessions.signIn(it, previousRemember) } ?: sessions.signOut()
+        }
+    }
 
     private fun fixture() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         compose.waitUntil(20_000) { AppContainer.get(context).sessions.session.value.restored }
+        val qaUsername = InstrumentationRegistry.getArguments().getString("qaUsername")
+        if (qaUsername != null) {
+            require(qaUsername.startsWith("rc4_qa_")) { "Only a dedicated existing QA account can be selected" }
+            val sessions = AppContainer.get(context).sessions
+            previousUsername = sessions.session.value.username
+            previousRemember = PreferencesSessionStore(context).read() == previousUsername
+            runBlocking {
+                val container = AppContainer.get(context)
+                if (InstrumentationRegistry.getArguments().getString("provisionQa") == "true") {
+                    val users = container.database.usuarioDao()
+                    if (users.obtenerUsuarioPorNombre(qaUsername) == null) users.insertarUsuario(
+                        com.duoc.rotompedia.data.local.Usuario(nombreUsuario = qaUsername,
+                            correo = "$qaUsername@example.invalid", contrasena = "Local-QA-only-30605"))
+                }
+                sessions.signIn(qaUsername, true)
+                if (InstrumentationRegistry.getArguments().getString("provisionQa") == "true" &&
+                    container.database.favoritoDao().obtenerPorId(qaUsername, 1) == null) {
+                    container.database.favoritoDao().agregarFavorito(
+                        com.duoc.rotompedia.data.local.PokemonFavorito(qaUsername, 1, "Bulbasaur"))
+                }
+                if (InstrumentationRegistry.getArguments().getString("provisionQa") == "true" &&
+                    container.database.equipoDao().obtenerEquiposPorUsuario(qaUsername).first().none { it.equipo.nombre == preservationName }) {
+                    val owner = sessions.capture()
+                    val id = requireNotNull(container.teams.create(owner, preservationName))
+                    assertTrue(container.teams.saveMember(owner, com.duoc.rotompedia.data.local.MiembroEquipo(
+                        equipoId = id, pokemonId = 1, nombre = "Bulbasaur", spriteUrl = "", tipo1 = "grass", tipo2 = "poison",
+                        slot = 0, hp = 45, attack = 49, defense = 49, specialAttack = 65, specialDefense = 65, speed = 45,
+                        level = 50, evHp = 252, evSpa = 252, evSpd = 4, move1 = "Solar Beam"), true))
+                }
+            }
+            switchedAccount = true
+            compose.activityRule.scenario.recreate()
+        }
         assertTrue("Sign in to a dedicated remembered rc4_qa_* account before this acceptance test",
             AppContainer.get(context).sessions.session.value.username?.startsWith("rc4_qa_") == true)
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("rotom_home_destinations").fetchSemanticsNodes().isNotEmpty() }
@@ -119,7 +167,7 @@ class Rc4AppAcceptanceTest {
         compose.onNodeWithText("Eliminar", substring = false).performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Constructor de Equipos", substring = false).fetchSemanticsNodes().isNotEmpty() }
         tab("Equipos").assertIsSelected()
-        compose.onNodeWithText("RC3_Preservar", substring = false).assertExists()
+        compose.onNodeWithText(preservationName, substring = false).assertExists()
         capture("app-selector-after-delete")
     }
 
@@ -132,7 +180,7 @@ class Rc4AppAcceptanceTest {
         compose.waitUntil(30_000) { compose.onAllNodesWithText("Buscar zonas", substring = false).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Buscar zonas", substring = false).performClick()
         compose.onNodeWithText("Buscar zona o Pokémon", substring = false).performScrollTo().performTextInput("Ralts")
-        compose.onNodeWithTag("hoenn_explorer").performScrollToNode(hasText("Ruta 102", substring = true))
+        compose.onNodeWithTag("hoenn_area_search").performScrollToNode(hasText("Ruta 102", substring = true))
         compose.onNodeWithText("Ruta 102", substring = true).performClick()
         compose.onNodeWithTag("atlas_encounters").performScrollToNode(hasText("#280 · Ralts"))
         compose.onNodeWithText("#280 · Ralts", substring = false).performClick()
@@ -149,6 +197,7 @@ class Rc4AppAcceptanceTest {
     }
 
     @Test fun productionTeamMoveSelectionUsesApprovedPokemonScreen() {
+        fixture()
         fixture()
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val container = AppContainer.get(context)

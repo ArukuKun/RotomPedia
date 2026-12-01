@@ -19,8 +19,8 @@ android {
         applicationId = "com.duoc.rotompedia"
         minSdk = 25
         targetSdk = 36
-        versionCode = 30604
-        versionName = "3.6.0-rc4"
+        versionCode = 30605
+        versionName = "3.6.0-rc5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -672,7 +673,7 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
                                         Text(
                                             text = "?",
                                             fontSize = 13.sp,
-                                            color = Color.DarkGray,
+                                            color = RotomColors.muted,
                                             fontWeight = FontWeight.Bold
                                         )
                                     }
@@ -685,7 +686,6 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
 
                     // 18 filas: una por cada tipo atacante
                     TypeEffectiveness.ALL_TYPES.forEach { attackingType ->
-                        val typeColor = getTipoColor(attackingType)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -693,24 +693,8 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // Columna 0: Badge del Tipo
-                            Box(
-                                modifier = Modifier
-                                    .width(68.dp)
-                                    .height(26.dp)
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .background(typeColor)
-                                    .padding(horizontal = 4.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = traducirTipo(attackingType),
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = RotomColors.text,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
+                            com.duoc.rotompedia.ui.components.PokemonTypeBadge(attackingType,
+                                Modifier.width(68.dp).height(42.dp), vertical = true)
 
                             // Columnas 1 a 6: Celdas con Multiplicador de Daño
                             for (slot in 0 until 6) {
@@ -718,13 +702,13 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
                                 Box(
                                     modifier = Modifier
                                         .width(44.dp)
-                                        .height(26.dp)
+                                        .height(42.dp)
                                         .padding(horizontal = 2.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     if (m != null) {
                                         val mult = TypeEffectiveness.getDualMultiplier(attackingType, m.tipo1, m.tipo2)
-                                        val (text, bg, fg) = getMultiplierDisplay(mult)
+                                        val (text, bg, fg) = getMultiplierDisplay(mult, MaterialTheme.colorScheme.surface.luminance() < .5f)
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxSize()
@@ -797,7 +781,7 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
                                         TypeEffectiveness.getDualMultiplier(it, m.tipo1, m.tipo2) >= 3.9f
                                     }
                                     val bg = if (count4x > 0) Color(0xFFD32F2F) else RotomColors.raised
-                                    val fg = if (count4x > 0) Color.White else RotomColors.muted
+                                    val fg = if (count4x > 0) RotomColors.inkOn(bg) else RotomColors.muted
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
@@ -868,7 +852,7 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
                                         mult in 1.9f..2.1f
                                     }
                                     val bg = if (count2x > 0) Color(0xFFE64A19) else RotomColors.raised
-                                    val fg = if (count2x > 0) Color.White else RotomColors.muted
+                                    val fg = if (count2x > 0) RotomColors.inkOn(bg) else RotomColors.muted
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
@@ -939,7 +923,7 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
                                         mult <= 0.55f
                                     }
                                     val bg = if (countResist > 0) Color(0xFF2E7D32) else RotomColors.raised
-                                    val fg = if (countResist > 0) Color.White else RotomColors.muted
+                                    val fg = if (countResist > 0) RotomColors.inkOn(bg) else RotomColors.muted
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
@@ -976,18 +960,15 @@ fun TeamDamageTakenMatrix(members: List<MiembroEquipo>) {
             Spacer(modifier = Modifier.height(8.dp))
 
             // Leyenda de Multiplicadores
-            Text("Gu\u00EDa de Multiplicadores:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.LightGray)
+            Text("Gu\u00EDa de Multiplicadores:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = RotomColors.muted)
             Spacer(modifier = Modifier.height(6.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                LegendBadge(text = "4", label = "x4", bg = Color(0xFFD32F2F), fg = Color.White)
-                LegendBadge(text = "2", label = "x2", bg = Color(0xFFE64A19), fg = Color.White)
-                LegendBadge(text = "-", label = "x1", bg = RotomColors.raised, fg = RotomColors.muted)
-                LegendBadge(text = "\u00BD", label = "x0.5", bg = Color(0xFF2E7D32), fg = Color.White)
-                LegendBadge(text = "\u00BC", label = "x0.25", bg = Color(0xFF1B5E20), fg = Color.White)
-                LegendBadge(text = "0", label = "Inmune", bg = Color(0xFF283593), fg = Color.White)
+                listOf(4.0, 2.0, 1.0, .5, .25, 0.0).forEach {
+                    com.duoc.rotompedia.ui.components.EffectivenessBadge(it, fontSize = 11.sp)
+                }
             }
         }
     }
@@ -1016,7 +997,7 @@ fun TeamMacroSummary(
                     Text(
                         text = "Tres o más miembros son débiles al tipo: ${analysis.criticalWeaknesses.joinToString(", ") { traducirTipo(it) }} sin ninguna resistencia que lo cubra.",
                         fontSize = 12.sp,
-                        color = Color.LightGray
+                        color = RotomColors.muted
                     )
                 }
             }
@@ -1072,7 +1053,6 @@ fun TeamMacroSummary(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         chunk.forEach { item ->
-                            val typeColor = getTipoColor(item.type)
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
@@ -1086,12 +1066,7 @@ fun TeamMacroSummary(
                                     .padding(6.dp)
                             ) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(
-                                        text = traducirTipo(item.type),
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = typeColor
-                                    )
+                                    com.duoc.rotompedia.ui.components.PokemonTypeBadge(item.type)
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Row(
                                         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -1201,7 +1176,7 @@ fun TeamBaseStatsTab(members: List<MiembroEquipo>) {
                         Text(
                             text = "PS ${m.hp} | Atk ${m.attack} | Def ${m.defense} | SpA ${m.specialAttack} | SpD ${m.specialDefense} | Spe ${m.speed}",
                             fontSize = 10.sp,
-                            color = Color.LightGray
+                            color = RotomColors.muted
                         )
                     }
                 }
@@ -1316,7 +1291,6 @@ fun TeamMovesTab(members: List<MiembroEquipo>) {
                                 rowMoves.forEach { moveName ->
                                     val moveInfo = resolvedLegacyMove(moveName)
                                     val moveType = moveInfo?.type ?: "normal"
-                                    val catEmoji = moveInfo?.category?.emoji ?: "💥"
                                     val powerStr = moveInfo?.power?.toString() ?: "-"
                                     val accStr = moveInfo?.accuracy?.let { "$it%" } ?: "-"
 
@@ -1343,7 +1317,10 @@ fun TeamMovesTab(members: List<MiembroEquipo>) {
                                                     overflow = TextOverflow.Ellipsis,
                                                     modifier = Modifier.weight(1f)
                                                 )
-                                                Text(text = catEmoji, fontSize = 10.sp)
+                                                moveInfo?.let {
+                                                    com.duoc.rotompedia.ui.components.MoveCategoryIcon(it.category.slug, Modifier.size(18.dp),
+                                                        tint = RotomColors.text)
+                                                }
                                             }
                                             Spacer(modifier = Modifier.height(2.dp))
                                             Row(
@@ -1376,20 +1353,9 @@ fun TeamMovesTab(members: List<MiembroEquipo>) {
 /**
  * Retorna el texto del multiplicador ("4", "2", "1", "½", "¼", "0") y sus colores de fondo y texto.
  */
-fun getMultiplierDisplay(mult: Float): Triple<String, Color, Color> {
-    return when {
-        mult >= 3.9f -> Triple("4", Color(0xFFD32F2F), Color.White)   // Rojo Intenso x4 (debilidad critica)
-        mult in 1.9f..2.1f -> Triple("2", Color(0xFFE64A19), Color.White) // Naranja-Rojo x2 (debil)
-        mult in 0.9f..1.1f -> Triple("-", Color(0xFF232323), Color(0xFF757575)) // Gris neutro x1
-        mult in 0.45f..0.55f -> Triple("\u00BD", Color(0xFF2E7D32), Color.White) // Verde x0.5 (resistente)
-        mult in 0.2f..0.3f -> Triple("\u00BC", Color(0xFF1B5E20), Color.White) // Verde oscuro x0.25 (doble resistencia)
-        mult == 0.0f -> Triple("0", Color(0xFF283593), Color.White) // Azul marino x0 (inmune)
-        else -> Triple(
-            if (mult > 1f) String.format(Locale.US, "%.1f", mult) else "\u00BD",
-            if (mult > 1f) Color(0xFFE64A19) else Color(0xFF2E7D32),
-            Color.White
-        )
-    }
+fun getMultiplierDisplay(mult: Float, dark: Boolean = false): Triple<String, Color, Color> {
+    val style = com.duoc.rotompedia.ui.theme.effectivenessStyle(mult.toDouble(), dark)
+    return Triple(style.label, style.background, style.ink)
 }
 
 @Composable
@@ -1442,7 +1408,7 @@ fun TeamSlotCard(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Remover",
-                        tint = Color.LightGray,
+                        tint = RotomColors.muted,
                         modifier = Modifier.size(16.dp)
                     )
                 }
@@ -1525,20 +1491,7 @@ fun TeamSlotCard(
 
 @Composable
 fun BadgeTipo(tipo: String) {
-    val color = getTipoColor(tipo)
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(color)
-            .padding(horizontal = 4.dp, vertical = 1.dp)
-    ) {
-        Text(
-            text = traducirTipo(tipo),
-            fontSize = 11.sp,
-            color = RotomColors.inkOn(color),
-            fontWeight = FontWeight.Bold
-        )
-    }
+    com.duoc.rotompedia.ui.components.PokemonTypeBadge(tipo)
 }
 
 @OptIn(ExperimentalLayoutApi::class)

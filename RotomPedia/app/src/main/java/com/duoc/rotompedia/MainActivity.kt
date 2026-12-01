@@ -140,14 +140,24 @@ fun AppNavigationController() {
         }
         composable("map_viewer/{region}", arguments = listOf(navArgument("region") { type = NavType.StringType })) { entry ->
             entry.arguments?.getString("region")?.let { region ->
+                val switchRegion: (String) -> Unit = { selected ->
+                    com.duoc.rotompedia.data.maps.MapRegionCatalogue.restorableRegion(selected)?.let { available ->
+                        com.duoc.rotompedia.data.maps.LastMapRegionStore(context).rememberRegion(available)
+                        if (available != region) navController.navigate("map_viewer/$available") {
+                            popUpTo(entry.destination.id) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                }
                 // Existing cartography is explicitly deferred, not presented as rebuilt or verified.
                     if (region == "hoenn") {
                         VerifiedHoennMapScreen(
                             onNavigateBack = { navController.popBackStack() },
-                            onPokemonClick = { navController.navigate("pokemon_detail/$it") }
+                            onPokemonClick = { navController.navigate("pokemon_detail/$it") },
+                            onRegionSelected = switchRegion
                         )
                     } else {
-                        MapViewerScreen(region, { navController.popBackStack() }, { navController.navigate("pokemon_detail/$it") })
+                        MapViewerScreen(region, { navController.popBackStack() }, { navController.navigate("pokemon_detail/$it") }, switchRegion)
                     }
             }
         }
