@@ -27,7 +27,9 @@ permanece en `docs/ROTOMPEDIA_PLAN_MAESTRO.md`.
 - `tags.json`: referencias de tags y sus objetos Git.
 - `artefactos.json`: ubicación y hash de las APK conservadas en Releases.
 - `documentos-sha256.json`: hashes de archivos bajo `docs/`, excluyendo este
-  directorio de inventarios para evitar autorreferencias.
+  directorio de inventarios para evitar autorreferencias. Los bytes y hashes
+  corresponden al contenido almacenado en Git, independientemente de la conversión
+  local de finales de línea CRLF/LF.
 - `ide-vcs.patch`: única modificación local de configuración IDE pendiente.
 
 No se incluyen credenciales, claves de firma, bases de datos personales, cachés,
