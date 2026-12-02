@@ -1,0 +1,142 @@
+[
+    {
+        "branch":  "Main",
+        "localCommit":  "7833690f8c07def51753434b08d27962c8b45fcb",
+        "status":  "local history already contained remotely"
+    },
+    {
+        "branch":  "docs/plan-maestro-v3.5",
+        "localCommit":  "47df88619d42b59da7f353d6ffe7c836a77f5a70",
+        "status":  "uploaded"
+    },
+    {
+        "branch":  "docs/readme-versiones-rotom-intelligence",
+        "localCommit":  "f59dead22a9e5eb44147e82e1367dea795a3aab8",
+        "status":  "uploaded"
+    },
+    {
+        "branch":  "docs/rotom-visual-direction",
+        "localCommit":  "2d9164b03ce7dde9329f55b0c487b87166dbfc2f",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/afinamiento-rotompedia",
+        "localCommit":  "257255025befd95086ec199cf44ec5c12a6f5c9d",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3-cloud-and-utils",
+        "localCommit":  "644ca4813b73be039fa9441c4870c3f543899a64",
+        "status":  "uploaded"
+    },
+    {
+        "branch":  "feature/v3.4-a",
+        "localCommit":  "7833690f8c07def51753434b08d27962c8b45fcb",
+        "status":  "uploaded"
+    },
+    {
+        "branch":  "feature/v3.4-a-implementation",
+        "localCommit":  "0a67ea4e69b8bf15219f6e22b73b94754a194db3",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.4-b-implementation",
+        "localCommit":  "c5ccc77ce4dd1bcb570dfc8e1e5cf7d81f008bab",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.4-c-implementation",
+        "localCommit":  "5d67ea046d9ef56c5bd94ebe64150b2e8f0567ab",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-a-items",
+        "localCommit":  "7ed8398563c6d60943a7bd5e8c3d02f7d7864ef9",
+        "status":  "uploaded"
+    },
+    {
+        "branch":  "feature/v3.5-ability-counts",
+        "localCommit":  "b5e735fc58b2f1e1275dba7e1ccebb53f9dc1bf8",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-ability-sprites",
+        "localCommit":  "9c543c07f9073c5c9bc4ab0d9aa616d0eb772a1d",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-bc-encyclopedia",
+        "localCommit":  "03466d1d23c423efde4e164668a790dd8fd4990f",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-clean-client-ui",
+        "localCommit":  "c3fc08f56d58db9c3ddbf87fb854a6b64e363967",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-complete-rotom-interface",
+        "localCommit":  "da49eeebc495565e2546c39d05917d2cf3552e3b",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-hisui-evolutions",
+        "localCommit":  "535cb64b20c8c2970af713c4c722a2bde124352b",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-item-pockets",
+        "localCommit":  "ba597fdc38e1afa589dc14113d52cf66529f6819",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-main-games-hisui",
+        "localCommit":  "ad17687f0a5bad3c675fd76179dc53e81237f202",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-pokedex-comfort",
+        "localCommit":  "ee7c088385406d26cecfd430cbe985d9618ab6c8",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-pokedex-polish",
+        "localCommit":  "b2443c7d718d95195e9e6bfecaf55e0586794ba4",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-pokedex-toolbar",
+        "localCommit":  "a3c045ac70f9553fbe395eaafe6af93266f3bea3",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-pokemon-biology",
+        "localCommit":  "a98dbc75d9a2aba700a897b51126382bbfce1d03",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-rotom-visual-foundation",
+        "localCommit":  "b3529312604ffb90a7eaefd6000fda171701cc1e",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.5-sticky-headers-scroll",
+        "localCommit":  "438e4938411232e8e513f65f1925c8ef43c384af",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.6-hoenn-atlas-rebuild",
+        "localCommit":  "6c76916123ddc713afef37164a797fd039e2f1c8",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.6-regional-atlas-ui",
+        "localCommit":  "5317f57cd00acbfa154976ea90005ed2c92b374b",
+        "status":  "identical"
+    },
+    {
+        "branch":  "feature/v3.6-verified-map-pilot",
+        "localCommit":  "ad17687f0a5bad3c675fd76179dc53e81237f202",
+        "status":  "uploaded"
+    }
+]

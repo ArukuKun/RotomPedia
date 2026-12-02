@@ -1,0 +1,42 @@
+[
+    {
+        "tag":  "v3.6.0-rc1",
+        "draft":  false,
+        "asset":  "RotomPedia-v3.6.0-rc1.apk",
+        "bytes":  16672223,
+        "sha256":  "84c0a44da7d8c3cf0f8518a37ded837d7e7e6a105a750ba3b8d2675c43e1c34a",
+        "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc1/RotomPedia-v3.6.0-rc1.apk"
+    },
+    {
+        "tag":  "v3.6.0-rc2",
+        "draft":  true,
+        "asset":  "RotomPedia-v3.6.0-rc2.apk",
+        "bytes":  16762503,
+        "sha256":  "b7d6250c8ee86c1d7de2a3fdfc3c903254f4a5510799957d929d197131fbe5be",
+        "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/untagged-cc58dc255463ad9c7a7f/RotomPedia-v3.6.0-rc2.apk"
+    },
+    {
+        "tag":  "v3.6.0-rc3",
+        "draft":  false,
+        "asset":  "RotomPedia-v3.6.0-rc3.apk",
+        "bytes":  16762503,
+        "sha256":  "849620ff54b5f111767efd0056190afc42152cddf55a99e7b0e6f65330fad8b2",
+        "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc3/RotomPedia-v3.6.0-rc3.apk"
+    },
+    {
+        "tag":  "v3.6.0-rc4",
+        "draft":  false,
+        "asset":  "RotomPedia-v3.6.0-rc4.apk",
+        "bytes":  16778887,
+        "sha256":  "78be60f95484ec4eb20e0300273acf80c7ce2137c1942bd5cd80f65e8a4b144c",
+        "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc4/RotomPedia-v3.6.0-rc4.apk"
+    },
+    {
+        "tag":  "v3.6.0-rc5",
+        "draft":  false,
+        "asset":  "RotomPedia-v3.6.0-rc5.apk",
+        "bytes":  16828095,
+        "sha256":  "3ed2445089b9943393b945c22f47c9b651171f51062aed1309672743dd181ef5",
+        "url":  "https://github.com/ArukuKun/RotomPedia/releases/download/v3.6.0-rc5/RotomPedia-v3.6.0-rc5.apk"
+    }
+]

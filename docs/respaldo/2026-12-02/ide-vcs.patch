@@ -1,0 +1,13 @@
+diff --git a/RotomPedia/.idea/vcs.xml b/RotomPedia/.idea/vcs.xml
+index 8306744..81b52c1 100644
+--- a/RotomPedia/.idea/vcs.xml
++++ b/RotomPedia/.idea/vcs.xml
+@@ -2,6 +2,7 @@
+ <project version="4">
+   <component name="VcsDirectoryMappings">
+     <mapping directory="" vcs="Git" />
++    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
+     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+   </component>
+ </project>
+\ No newline at end of file

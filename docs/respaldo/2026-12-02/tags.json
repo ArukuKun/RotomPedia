@@ -1,0 +1,102 @@
+[
+    {
+        "tag":  "v3.0",
+        "object":  "2cc4bba798f8bef5e67416bc11239616dea13151"
+    },
+    {
+        "tag":  "v3.1",
+        "object":  "59fcde93acf282dc68688c99fe41255dd560266e"
+    },
+    {
+        "tag":  "v3.2",
+        "object":  "94c9c4167ff2cf4bdc31daf129d182b1d58d0e4c"
+    },
+    {
+        "tag":  "v3.3.0-rc1",
+        "object":  "a3cfeb949fcb39cc4994338ea2ffe9acfa3579e4"
+    },
+    {
+        "tag":  "v3.4.0-a1",
+        "object":  "619599458786b7dc96be4de9fb796c6433799a2e"
+    },
+    {
+        "tag":  "v3.4.0-rc1",
+        "object":  "eea07b1e9d818ec5e0f2ee52ee190cd2f6a4ddf4"
+    },
+    {
+        "tag":  "v3.5.0-rc1",
+        "object":  "e24663d6577b73ed650226c936afb866fd67176a"
+    },
+    {
+        "tag":  "v3.5.0-rc10",
+        "object":  "d288dc3d8ee6dd3a28ee683739ac6a1878db382e"
+    },
+    {
+        "tag":  "v3.5.0-rc11",
+        "object":  "17d1177255154faac5058a528e833736996ce03b"
+    },
+    {
+        "tag":  "v3.5.0-rc12",
+        "object":  "28c33dd83c3976b0a2bef4addbddb78cd5e2c394"
+    },
+    {
+        "tag":  "v3.5.0-rc13",
+        "object":  "a6230afa45be57059fb1bdf78652a44a88fa25d2"
+    },
+    {
+        "tag":  "v3.5.0-rc14",
+        "object":  "19fdcaeb8be04fce98f6e4fc554022a850ccfb77"
+    },
+    {
+        "tag":  "v3.5.0-rc2",
+        "object":  "50869612ae8bfe663b7eee82f72d72cd874de28f"
+    },
+    {
+        "tag":  "v3.5.0-rc3",
+        "object":  "ca055980746aa18cbcb36215fceb70c698a4977f"
+    },
+    {
+        "tag":  "v3.5.0-rc4",
+        "object":  "2c0a9ce7cebd248ed6c003cf1567a4ed874b8a16"
+    },
+    {
+        "tag":  "v3.5.0-rc5",
+        "object":  "2776a61cd1e4c30b1120d3cefc2829c0285f3cc1"
+    },
+    {
+        "tag":  "v3.5.0-rc6",
+        "object":  "7a892df1da983f275a32babda7960dee1a754adf"
+    },
+    {
+        "tag":  "v3.5.0-rc7",
+        "object":  "60270269375a0aaf9ee8a11c7e48605ef01d0f2d"
+    },
+    {
+        "tag":  "v3.5.0-rc8",
+        "object":  "d93350cdb38a24bfca1bbc8d15ba5ddc91221f22"
+    },
+    {
+        "tag":  "v3.5.0-rc9",
+        "object":  "17faea3100e8bcbdbf6defaafe0731a22c63cfc8"
+    },
+    {
+        "tag":  "v3.6.0-rc1",
+        "object":  "a8d310e2025685fc821c39c6dcd9fb8dbe7480ab"
+    },
+    {
+        "tag":  "v3.6.0-rc2",
+        "object":  "221a80938671662a625f3e2d44d1cf921fb2c581"
+    },
+    {
+        "tag":  "v3.6.0-rc3",
+        "object":  "c1292a59145c2b67760a806463fe9a255091e615"
+    },
+    {
+        "tag":  "v3.6.0-rc4",
+        "object":  "bc50e2f1780ed73a46bb92cb2e55596b5a0c43a5"
+    },
+    {
+        "tag":  "v3.6.0-rc5",
+        "object":  "48cc43269a8babb4542869652cc47737915e9017"
+    }
+]
